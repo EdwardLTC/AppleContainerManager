@@ -5,7 +5,7 @@ import com.intellij.execution.process.ProcessEvent
 import com.intellij.execution.process.ProcessListener
 import dev.containermanager.applecontainer.cli.model.BuildSpec
 import dev.containermanager.applecontainer.cli.model.ImageInfo
-import dev.containermanager.applecontainer.cli.parse.JsonMapper
+import dev.containermanager.applecontainer.cli.parse.ImageJsonParser
 
 /** Wraps `container image ...` and `container build`. */
 class ImageCommands(private val executor: CliExecutor) {
@@ -17,7 +17,7 @@ class ImageCommands(private val executor: CliExecutor) {
             addAll(listOf("--format", "json"))
         }
         val result = executor.execOrThrow(args)
-        return JsonMapper.parseImageList(result.stdout)
+        return ImageJsonParser.parseList(result.stdout)
     }
 
     suspend fun inspect(references: List<String>): String =

@@ -3,7 +3,7 @@ package dev.containermanager.applecontainer.cli
 import com.intellij.execution.process.OSProcessHandler
 import dev.containermanager.applecontainer.cli.model.ContainerInfo
 import dev.containermanager.applecontainer.cli.model.RunSpec
-import dev.containermanager.applecontainer.cli.parse.JsonMapper
+import dev.containermanager.applecontainer.cli.parse.ContainerJsonParser
 
 /** Wraps `container run|create|start|stop|kill|delete|list|exec|logs|inspect|stats|cp|export|commit|clean|prune`. */
 class ContainerCommands(private val executor: CliExecutor) {
@@ -15,7 +15,7 @@ class ContainerCommands(private val executor: CliExecutor) {
             addAll(listOf("--format", "json"))
         }
         val result = executor.execOrThrow(args)
-        return JsonMapper.parseContainerList(result.stdout)
+        return ContainerJsonParser.parseList(result.stdout)
     }
 
     suspend fun inspect(ids: List<String>): String =

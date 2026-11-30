@@ -12,7 +12,7 @@ import com.intellij.ui.components.JBTextField
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.ColumnInfo
 import com.intellij.util.ui.ListTableModel
-import dev.containermanager.applecontainer.cli.parse.JsonMapper
+import dev.containermanager.applecontainer.cli.parse.CliJson
 import kotlinx.serialization.json.*
 import java.awt.BorderLayout
 import java.awt.Dimension
@@ -254,7 +254,7 @@ class PullImageDialog(project: Project) : DialogWrapper(project) {
             .build()
         val response = httpClient.send(request, HttpResponse.BodyHandlers.ofString())
         if (response.statusCode() !in 200..299) error("HTTP ${response.statusCode()}")
-        val root = JsonMapper.json.parseToJsonElement(response.body()).jsonObject
+        val root = CliJson.json.parseToJsonElement(response.body()).jsonObject
         val results = root["results"]?.jsonArray ?: return emptyList()
         return results.mapNotNull { el ->
             val obj = el.jsonObject
@@ -281,7 +281,7 @@ class PullImageDialog(project: Project) : DialogWrapper(project) {
             .build()
         val response = httpClient.send(request, HttpResponse.BodyHandlers.ofString())
         if (response.statusCode() !in 200..299) return emptyList()
-        val root = JsonMapper.json.parseToJsonElement(response.body()).jsonObject
+        val root = CliJson.json.parseToJsonElement(response.body()).jsonObject
         val results = root["results"]?.jsonArray ?: return emptyList()
         return results.mapNotNull { it.jsonObject["name"]?.jsonPrimitive?.content }
     }

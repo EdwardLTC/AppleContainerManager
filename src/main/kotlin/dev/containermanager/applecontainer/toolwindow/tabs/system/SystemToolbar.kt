@@ -7,7 +7,7 @@ import com.intellij.openapi.application.EDT
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
 import dev.containermanager.applecontainer.cli.CliLocator
-import dev.containermanager.applecontainer.cli.parse.JsonMapper
+import dev.containermanager.applecontainer.cli.parse.CliJson
 import dev.containermanager.applecontainer.services.ContainerRuntimeService
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import dev.containermanager.applecontainer.toolwindow.components.ToolbarTaskRunner
@@ -207,7 +207,7 @@ class SystemToolbar(
         if (response.statusCode() !in 200..299) {
             error("Failed to check latest release (HTTP ${response.statusCode()})")
         }
-        val root = JsonMapper.json.parseToJsonElement(response.body()).jsonObject
+        val root = CliJson.json.parseToJsonElement(response.body()).jsonObject
         return root["tag_name"]?.jsonPrimitive?.content
             ?: error("Latest release tag_name not found in GitHub response")
     }

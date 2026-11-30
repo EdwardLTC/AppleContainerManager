@@ -11,7 +11,7 @@ import dev.containermanager.applecontainer.cli.model.ContainerInfo
 import dev.containermanager.applecontainer.cli.model.ImageInfo
 import dev.containermanager.applecontainer.cli.model.NetworkInfo
 import dev.containermanager.applecontainer.cli.model.VolumeInfo
-import dev.containermanager.applecontainer.cli.parse.JsonMapper
+import dev.containermanager.applecontainer.cli.parse.ClusterJsonParser
 import dev.containermanager.applecontainer.services.view.AppleContainerServiceViewContributor
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import kotlinx.coroutines.CoroutineScope
@@ -127,7 +127,7 @@ class ContainerRuntimeService(private val project: Project, private val scope: C
                 val networks = runCatching { cli.networks.list() }.getOrElse {
                     logger.warn("Failed to list networks", it); emptyList()
                 }
-                val clusters = runCatching { JsonMapper.parseClusterList(cli.cluster.list(format = "json")) }.getOrElse {
+                val clusters = runCatching { ClusterJsonParser.parseList(cli.cluster.list(format = "json")) }.getOrElse {
                     logger.debug("Failed to list clusters", it); emptyList()
                 }
 

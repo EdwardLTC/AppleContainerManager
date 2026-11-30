@@ -15,6 +15,15 @@ import java.security.MessageDigest
  */
 class ComposeOrchestrator(private val cli: AppleContainerCli) {
 
+    private companion object {
+        const val DEFAULT_NETWORK = "default"
+        const val DNS_DOMAIN = "applecontainer"
+        const val PROJECT_LABEL = "dev.containermanager.applecontainer.compose.project"
+        const val LEGACY_PROJECT_LABEL = "com.apple.container.compose.project"
+        const val SERVICE_LABEL = "dev.containermanager.applecontainer.compose.service"
+        const val CONFIG_HASH_LABEL = "dev.containermanager.applecontainer.compose.config-hash"
+    }
+
     suspend fun up(
         compose: ComposeFile,
         onLine: (String) -> Unit,
@@ -274,6 +283,7 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
             visited += name
             order += name
         }
+
         val roots = targetServices?.sorted() ?: services.keys.sorted()
         roots.forEach { name ->
             if (name !in services) throw ComposeException("Unknown service '$name'")
@@ -302,13 +312,4 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
         ).joinToString("") { "%02x".format(it) }
 
     private data class ResolvedNetwork(val runtimeName: String, val external: Boolean, val internal: Boolean)
-
-    private companion object {
-        const val DEFAULT_NETWORK = "default"
-        const val DNS_DOMAIN = "applecontainer"
-        const val PROJECT_LABEL = "dev.containermanager.applecontainer.compose.project"
-        const val LEGACY_PROJECT_LABEL = "com.apple.container.compose.project"
-        const val SERVICE_LABEL = "dev.containermanager.applecontainer.compose.service"
-        const val CONFIG_HASH_LABEL = "dev.containermanager.applecontainer.compose.config-hash"
-    }
 }

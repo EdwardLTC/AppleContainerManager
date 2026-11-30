@@ -5,6 +5,7 @@ import com.intellij.openapi.application.EDT
 import com.intellij.openapi.project.Project
 import com.intellij.ui.components.JBTabbedPane
 import dev.containermanager.applecontainer.services.ContainerRuntimeService
+import dev.containermanager.applecontainer.toolwindow.tabs.clusters.ClustersPanel
 import dev.containermanager.applecontainer.toolwindow.tabs.containers.ContainersPanel
 import dev.containermanager.applecontainer.toolwindow.tabs.images.ImagesPanel
 import dev.containermanager.applecontainer.toolwindow.tabs.networks.NetworksPanel
@@ -28,6 +29,7 @@ class ContainerManagerPanel(project: Project) : JPanel(BorderLayout()), Disposab
     val imagesPanel = ImagesPanel(project)
     val volumesPanel = VolumesPanel(project)
     val networksPanel = NetworksPanel(project)
+    val clustersPanel = ClustersPanel(project)
     val systemPanel = SystemPanel(project)
 
     private val tabs = JBTabbedPane().apply {
@@ -35,6 +37,7 @@ class ContainerManagerPanel(project: Project) : JPanel(BorderLayout()), Disposab
         addTab("Images", imagesPanel)
         addTab("Volumes", volumesPanel)
         addTab("Networks", networksPanel)
+        addTab("Clusters", clustersPanel)
         addTab("System", systemPanel)
     }
 
@@ -48,6 +51,7 @@ class ContainerManagerPanel(project: Project) : JPanel(BorderLayout()), Disposab
                 imagesPanel.update(snapshot.images)
                 volumesPanel.update(snapshot.volumes)
                 networksPanel.update(snapshot.networks)
+                clustersPanel.update(snapshot.clusters)
                 systemPanel.onSnapshotUpdate(snapshot.daemonRunning, snapshot.cliAvailable)
             }
         }

@@ -13,6 +13,7 @@ import dev.containermanager.applecontainer.services.ContainerRuntimeService
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import dev.containermanager.applecontainer.toolwindow.components.ToolbarTaskRunner
 import dev.containermanager.applecontainer.toolwindow.components.openJsonPreview
+import dev.containermanager.applecontainer.toolwindow.dialogs.PullImageDialog
 import dev.containermanager.applecontainer.toolwindow.dialogs.RunImageDialog
 import dev.containermanager.applecontainer.util.ConsoleRunner
 import java.awt.FlowLayout
@@ -70,12 +71,12 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
     }
 
     private fun pullImage() {
-        val reference =
-            Messages.showInputDialog(project, "Image reference to pull:", "Pull Image", Messages.getQuestionIcon())
-                ?.trim().orEmpty()
+        val dialog = PullImageDialog(project)
+        if (!dialog.showAndGet()) return
+        val reference = dialog.imageReference
         if (reference.isNotEmpty()) ConsoleRunner.runInConsole(
             project,
-            runtime.cli.images.pullStreaming(reference),
+            runtime.cli.images.pullStreaming(reference, dialog.platform),
             "Pull: $reference"
         ) { runtime.requestRefresh() }
     }

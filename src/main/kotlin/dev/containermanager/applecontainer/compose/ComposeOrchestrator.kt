@@ -15,8 +15,12 @@ import java.security.MessageDigest
  */
 class ComposeOrchestrator(private val cli: AppleContainerCli) {
 
-    suspend fun up(compose: ComposeFile, onLine: (String) -> Unit) {
-        val order = topologicalOrder(compose.services)
+    suspend fun up(
+        compose: ComposeFile,
+        onLine: (String) -> Unit,
+        targetServices: Set<String>? = null,
+    ) {
+        val order = topologicalOrder(compose.services, targetServices)
         val dnsDomain = availableDnsDomain()
         if (dnsDomain == null) {
             onLine("warning: service-name DNS is unavailable. Create it once with: sudo container system dns create $DNS_DOMAIN")
@@ -142,8 +146,8 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
 
     private fun runSpec(project: ComposeFile, service: ComposeService, image: String, dnsDomain: String?): RunSpec {
         val dnsSearch = dnsDomain?.let { "${project.projectName}.$it" }
-        val containerName =
-            if (dnsSearch == null) "${project.projectName}-${service.name}" else "${service.name}.$dnsSearch"
+        val containerName = service.containerName
+            ?: if (dnsSearch == null) "${project.projectName}-${service.name}" else "${service.name}.$dnsSearch"
         return RunSpec(
             image = image,
             name = containerName,
@@ -202,7 +206,12 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
 
     private fun serviceNetworks(project: ComposeFile, service: ComposeService): List<String> {
         if (service.networkMode == "none") return listOf("none")
-        return networksFor(project, service).map { it.runtimeName }
+        val aliases = buildList {
+            add(service.name)
+            service.hostname?.takeIf { it != service.name }?.let(::add)
+        }
+        val aliasSuffix = aliases.joinToString("") { ",alias=$it" }
+        return networksFor(project, service).map { "${it.runtimeName}$aliasSuffix" }
     }
 
     private fun managedNetworks(project: ComposeFile, services: Collection<String>): List<ResolvedNetwork> =
@@ -248,7 +257,10 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
     private fun isBindPath(source: String): Boolean =
         source.startsWith("/") || source.startsWith("./") || source.startsWith("../") || source.startsWith('~')
 
-    private fun topologicalOrder(services: Map<String, ComposeService>): List<String> {
+    private fun topologicalOrder(
+        services: Map<String, ComposeService>,
+        targetServices: Set<String>? = null,
+    ): List<String> {
         val visited = mutableSetOf<String>()
         val inProgress = mutableSetOf<String>()
         val order = mutableListOf<String>()
@@ -262,7 +274,11 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
             visited += name
             order += name
         }
-        services.keys.sorted().forEach(::visit)
+        val roots = targetServices?.sorted() ?: services.keys.sorted()
+        roots.forEach { name ->
+            if (name !in services) throw ComposeException("Unknown service '$name'")
+            visit(name)
+        }
         return order
     }
 

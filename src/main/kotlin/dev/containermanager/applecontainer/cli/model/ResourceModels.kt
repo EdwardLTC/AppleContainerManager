@@ -93,6 +93,7 @@ data class ClusterInfo(
     val name: String,
     val status: String?,
     val nodeImage: String?,
+    val nodeCount: Int? = null,
 )
 
 @Serializable

@@ -13,7 +13,8 @@
             <li>Containers: run, start, stop, kill, delete, clean, logs, exec, inspect, live stats</li>
             <li>Images: pull, push, build (with Dockerfile gutter integration), tag, delete, prune</li>
             <li>Volumes &amp; Networks: create, inspect, delete, prune</li>
-            <li>System: start/stop services, version, disk usage, builder lifecycle</li>
+            <li>Clusters: create, write kubeconfig, inspect, delete local Kubernetes clusters</li>
+            <li>System: start/stop services, version, disk usage, update to latest</li>
             <li>Run Configurations for launching containers like any other IDE run target</li>
         </ul>
     ]]></description>

@@ -263,6 +263,29 @@ object JsonMapper {
         return SystemVersionInfo(components)
     }
 
+    // ---- Clusters ---------------------------------------------------------------------
+
+    fun parseClusterList(raw: String): List<ClusterInfo> {
+        val root = safeParseArray(raw) ?: return emptyList()
+        return root.mapNotNull { element ->
+            runCatching {
+                val obj = element.jsonObject
+                val config = obj["configuration"]?.jsonObject
+                val statusObj = obj["status"]?.jsonObject
+                val name = obj["id"]?.jsonPrimitive?.contentOrNull
+                    ?: config?.get("id")?.jsonPrimitive?.contentOrNull
+                    ?: obj["name"]?.jsonPrimitive?.contentOrNull
+                    ?: "unknown"
+                val state = statusObj?.get("state")?.jsonPrimitive?.contentOrNull
+                    ?: obj["state"]?.jsonPrimitive?.contentOrNull
+                val nodeImage = config?.get("nodeImage")?.jsonPrimitive?.contentOrNull
+                    ?: config?.get("image")?.jsonPrimitive?.contentOrNull
+                val nodeCount = statusObj?.get("nodes")?.jsonArray?.size
+                ClusterInfo(name = name, status = state, nodeImage = nodeImage, nodeCount = nodeCount)
+            }.getOrNull()
+        }
+    }
+
     private fun safeParseArray(raw: String): JsonArray? {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return JsonArray(emptyList())

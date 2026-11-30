@@ -6,10 +6,12 @@ import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project
 import dev.containermanager.applecontainer.cli.AppleContainerCli
 import dev.containermanager.applecontainer.cli.CliLocator
+import dev.containermanager.applecontainer.cli.model.ClusterInfo
 import dev.containermanager.applecontainer.cli.model.ContainerInfo
 import dev.containermanager.applecontainer.cli.model.ImageInfo
 import dev.containermanager.applecontainer.cli.model.NetworkInfo
 import dev.containermanager.applecontainer.cli.model.VolumeInfo
+import dev.containermanager.applecontainer.cli.parse.JsonMapper
 import dev.containermanager.applecontainer.services.view.AppleContainerServiceViewContributor
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +31,7 @@ data class RuntimeSnapshot(
     val images: List<ImageInfo> = emptyList(),
     val volumes: List<VolumeInfo> = emptyList(),
     val networks: List<NetworkInfo> = emptyList(),
+    val clusters: List<ClusterInfo> = emptyList(),
     val cliAvailable: Boolean = true,
     val daemonRunning: Boolean = true,
     val lastError: String? = null,
@@ -124,12 +127,16 @@ class ContainerRuntimeService(private val project: Project, private val scope: C
                 val networks = runCatching { cli.networks.list() }.getOrElse {
                     logger.warn("Failed to list networks", it); emptyList()
                 }
+                val clusters = runCatching { JsonMapper.parseClusterList(cli.cluster.list(format = "json")) }.getOrElse {
+                    logger.debug("Failed to list clusters", it); emptyList()
+                }
 
                 _snapshot.value = RuntimeSnapshot(
                     containers = containers,
                     images = images,
                     volumes = volumes,
                     networks = networks,
+                    clusters = clusters,
                     cliAvailable = true,
                     daemonRunning = true,
                     lastError = null,

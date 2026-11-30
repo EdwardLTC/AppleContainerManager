@@ -41,7 +41,7 @@ object ComposeParser {
         val supported = setOf(
             "image", "build", "command", "entrypoint", "environment", "env_file", "ports", "volumes",
             "depends_on", "networks", "platform", "working_dir", "user", "mem_limit", "cpus", "deploy",
-            "labels", "network_mode",
+            "labels", "network_mode", "container_name", "hostname",
         )
         node.keys.mapNotNull { it?.toString() }
             .filter { it !in supported && !it.startsWith("x-") }
@@ -49,6 +49,8 @@ object ComposeParser {
 
         return ComposeService(
             name = name,
+            containerName = node["container_name"]?.toString()?.takeIf { it.isNotBlank() },
+            hostname = node["hostname"]?.toString()?.takeIf { it.isNotBlank() },
             image = node["image"]?.toString(),
             build = parseBuild(node["build"], composeDir),
             command = parseCommand(node["command"]),

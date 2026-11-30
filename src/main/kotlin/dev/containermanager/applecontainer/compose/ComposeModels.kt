@@ -14,6 +14,8 @@ data class ComposeFile(
 
 data class ComposeService(
     val name: String,
+    val containerName: String? = null,
+    val hostname: String? = null,
     val image: String?,
     val build: ComposeBuild?,
     val command: List<String>,

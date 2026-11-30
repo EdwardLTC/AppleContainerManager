@@ -103,6 +103,8 @@ class RegistryCommands(private val executor: CliExecutor) {
         executor.execOrThrow(listOf("registry", "logout", server))
     }
 
+    suspend fun listRaw(): String = executor.execOrThrow(listOf("registry", "list")).stdout
+
     suspend fun list(): List<RegistryLoginInfo> {
         val result = executor.execOrThrow(listOf("registry", "list", "--format", "json"))
         val root = runCatching { JsonMapper.json.parseToJsonElement(result.stdout) }.getOrNull() ?: return emptyList()

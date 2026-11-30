@@ -26,7 +26,8 @@ Five tabs organize day-to-day work:
 | **Images** | Pull, push, build, run, tag, delete, prune, inspect |
 | **Volumes** | Create, inspect, delete, prune |
 | **Networks** | Create, inspect, delete, prune |
-| **System** | Start/stop services, version info, disk usage, builder lifecycle |
+| **Clusters** | Create, write kubeconfig, inspect, delete local Kubernetes clusters |
+| **System** | Start/stop services, version info, disk usage, update to latest |
 
 Each tab includes a toolbar for common actions and a searchable table.
 

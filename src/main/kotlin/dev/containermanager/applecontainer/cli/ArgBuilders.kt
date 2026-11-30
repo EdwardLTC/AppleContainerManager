@@ -42,6 +42,7 @@ object ArgBuilders {
         spec.labels.forEach { addAll(listOf("--label", it)) }
         spec.capAdd.forEach { addAll(listOf("--cap-add", it)) }
         spec.capDrop.forEach { addAll(listOf("--cap-drop", it)) }
+        spec.kernelArgs.forEach { addAll(listOf("--kernel-arg", it)) }
         addAll(spec.extraArgs)
         add(spec.image)
         addAll(spec.arguments)

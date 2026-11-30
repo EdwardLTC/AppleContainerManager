@@ -26,7 +26,7 @@ class AppleContainerCli(binaryPathProvider: () -> String?) {
     val builder = BuilderCommands(executor)
     val system = SystemCommands(executor)
     val machine = MachineCommands(executor)
-    val k8s = K8sCommands(executor)
+    val cluster = ClusterCommands(executor)
 
     /** Cheap availability probe used on startup and before enabling actions. */
     suspend fun isCliAvailable(): Boolean =

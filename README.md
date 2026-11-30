@@ -22,7 +22,7 @@ Five tabs organize day-to-day work:
 
 | Tab | What you can do |
 |---|---|
-| **Containers** | Run, start, stop, kill, delete, view logs, exec shell, live stats, inspect |
+| **Containers** | Run, start, stop, kill, delete, clean, view logs, exec shell, live stats, inspect |
 | **Images** | Pull, push, build, run, tag, delete, prune, inspect |
 | **Volumes** | Create, inspect, delete, prune |
 | **Networks** | Create, inspect, delete, prune |

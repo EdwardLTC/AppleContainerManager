@@ -10,7 +10,7 @@
         Configurations, stream logs and exec sessions into the Run tool window, and jump to
         anything from Search Everywhere.</p>
         <ul>
-            <li>Containers: run, start, stop, kill, delete, logs, exec, inspect, live stats</li>
+            <li>Containers: run, start, stop, kill, delete, clean, logs, exec, inspect, live stats</li>
             <li>Images: pull, push, build (with Dockerfile gutter integration), tag, delete, prune</li>
             <li>Volumes &amp; Networks: create, inspect, delete, prune</li>
             <li>System: start/stop services, version, disk usage, builder lifecycle</li>

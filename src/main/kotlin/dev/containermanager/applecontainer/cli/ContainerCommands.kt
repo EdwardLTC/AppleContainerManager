@@ -5,7 +5,7 @@ import dev.containermanager.applecontainer.cli.model.ContainerInfo
 import dev.containermanager.applecontainer.cli.model.RunSpec
 import dev.containermanager.applecontainer.cli.parse.JsonMapper
 
-/** Wraps `container run|create|start|stop|kill|delete|list|exec|logs|inspect|stats|cp|export|prune`. */
+/** Wraps `container run|create|start|stop|kill|delete|list|exec|logs|inspect|stats|cp|export|commit|clean|prune`. */
 class ContainerCommands(private val executor: CliExecutor) {
 
     suspend fun list(all: Boolean = true): List<ContainerInfo> {
@@ -118,6 +118,15 @@ class ContainerCommands(private val executor: CliExecutor) {
         return executor.execOrThrow(args).stdout
     }
 
+    suspend fun statsTableSnapshot(ids: List<String> = emptyList()): String {
+        val args = buildList {
+            add("stats")
+            add("--no-stream")
+            addAll(ids)
+        }
+        return executor.execOrThrow(args).stdout
+    }
+
     fun statsStreaming(ids: List<String> = emptyList()): OSProcessHandler {
         val args = buildList {
             add("stats")
@@ -137,5 +146,14 @@ class ContainerCommands(private val executor: CliExecutor) {
 
     suspend fun export(id: String, outputPath: String) {
         executor.execOrThrow(listOf("export", "-o", outputPath, id))
+    }
+
+    suspend fun commit(id: String, reference: String) {
+        executor.execOrThrow(listOf("commit", id, reference))
+    }
+
+    suspend fun clean(ids: List<String>) {
+        if (ids.isEmpty()) return
+        executor.execOrThrow(listOf("clean") + ids)
     }
 }

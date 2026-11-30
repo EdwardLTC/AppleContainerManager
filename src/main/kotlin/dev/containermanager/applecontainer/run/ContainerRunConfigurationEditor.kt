@@ -30,6 +30,7 @@ class ContainerRunConfigurationEditor : SettingsEditor<ContainerRunConfiguration
     private val portsArea = JBTextArea(3, 40)
     private val volumesArea = JBTextArea(3, 40)
     private val networksArea = JBTextArea(2, 40)
+    private val kernelArgsArea = JBTextArea(2, 40)
     private val extraArgsField = JBTextField()
 
     override fun resetEditorFrom(config: ContainerRunConfiguration) {
@@ -49,6 +50,7 @@ class ContainerRunConfigurationEditor : SettingsEditor<ContainerRunConfiguration
         portsArea.text = o.portsMultiline
         volumesArea.text = o.volumesMultiline
         networksArea.text = o.networksMultiline
+        kernelArgsArea.text = o.kernelArgsMultiline
         extraArgsField.text = o.extraArgs
     }
 
@@ -69,6 +71,7 @@ class ContainerRunConfigurationEditor : SettingsEditor<ContainerRunConfiguration
         o.portsMultiline = portsArea.text
         o.volumesMultiline = volumesArea.text
         o.networksMultiline = networksArea.text
+        o.kernelArgsMultiline = kernelArgsArea.text
         o.extraArgs = extraArgsField.text
         config.setOptions(o)
     }
@@ -100,10 +103,11 @@ class ContainerRunConfigurationEditor : SettingsEditor<ContainerRunConfiguration
         group("Volumes (one source:target[:ro] per line)") {
             row { cell(volumesArea).resizableColumn().align(AlignX.FILL) }
         }
-        group("Networks (one per line)") {
+        group("Networks (one name[,mac=...][,mtu=...][,alias=...] per line)") {
             row { cell(networksArea).resizableColumn().align(AlignX.FILL) }
         }
         group("Advanced") {
+            row("Kernel arguments (one per line):") { cell(kernelArgsArea).resizableColumn().align(AlignX.FILL) }
             row("Extra CLI arguments:") { cell(extraArgsField).resizableColumn().align(AlignX.FILL) }
         }
     }

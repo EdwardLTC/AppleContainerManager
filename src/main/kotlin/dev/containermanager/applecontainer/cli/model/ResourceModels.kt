@@ -89,7 +89,7 @@ data class MachineInfo(
     val status: String?,
 )
 
-data class KubernetesClusterInfo(
+data class ClusterInfo(
     val name: String,
     val status: String?,
     val nodeImage: String?,

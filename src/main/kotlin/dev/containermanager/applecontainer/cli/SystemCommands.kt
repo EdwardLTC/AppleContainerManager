@@ -34,6 +34,9 @@ class SystemCommands(private val executor: CliExecutor) {
         return JsonMapper.parseSystemVersion(result.stdout)
     }
 
+    suspend fun cliVersion(): String =
+        executor.execOrThrow(listOf("--version")).stdout.trim()
+
     suspend fun df(): String = executor.execOrThrow(listOf("system", "df")).stdout
 
     suspend fun logs(last: String = "5m"): String =
@@ -64,12 +67,37 @@ class MachineCommands(private val executor: CliExecutor) {
 
     suspend fun list(): String = executor.execOrThrow(listOf("machine", "list", "--format", "json")).stdout
 
-    suspend fun create(image: String, name: String? = null, setDefault: Boolean = false, noBoot: Boolean = false) {
+    suspend fun create(
+        image: String,
+        name: String? = null,
+        setDefault: Boolean = false,
+        noBoot: Boolean = false,
+        cpus: String? = null,
+        memory: String? = null,
+        homeMount: String? = null,
+        virtualization: Boolean = false,
+        kernel: String? = null,
+        platform: String? = null,
+        user: String? = null,
+        uid: Int? = null,
+        gid: Int? = null,
+        home: String? = null,
+    ) {
         val args = buildList {
             addAll(listOf("machine", "create"))
             name?.let { addAll(listOf("--name", it)) }
             if (setDefault) add("--set-default")
             if (noBoot) add("--no-boot")
+            cpus?.let { addAll(listOf("--cpus", it)) }
+            memory?.let { addAll(listOf("--memory", it)) }
+            homeMount?.let { addAll(listOf("--home-mount", it)) }
+            if (virtualization) add("--virtualization")
+            kernel?.let { addAll(listOf("--kernel", it)) }
+            platform?.let { addAll(listOf("--platform", it)) }
+            user?.let { addAll(listOf("--user", it)) }
+            uid?.let { addAll(listOf("--uid", it.toString())) }
+            gid?.let { addAll(listOf("--gid", it.toString())) }
+            home?.let { addAll(listOf("--home", it)) }
             add(image)
         }
         executor.execOrThrow(args, timeoutMs = 120_000)
@@ -88,42 +116,58 @@ class MachineCommands(private val executor: CliExecutor) {
     }
 }
 
-/** Wraps `container k8s ...` (experimental single-node Kubernetes cluster management). */
-class K8sCommands(private val executor: CliExecutor) {
+/** Wraps `container cluster ...` (experimental local Kubernetes cluster management). */
+class ClusterCommands(private val executor: CliExecutor) {
 
-    suspend fun list(): String = executor.execOrThrow(listOf("k8s", "list")).stdout
-
-    suspend fun create(name: String? = null, nodeImage: String? = null, remove: Boolean = false) {
+    suspend fun list(nodes: Boolean = false, format: String? = null, quiet: Boolean = false): String {
         val args = buildList {
-            addAll(listOf("k8s", "create"))
+            addAll(listOf("cluster", "list"))
+            if (nodes) add("--nodes")
+            format?.let { addAll(listOf("--format", it)) }
+            if (quiet) add("--quiet")
+        }
+        return executor.execOrThrow(args).stdout
+    }
+
+    suspend fun create(
+        name: String? = null,
+        nodeImage: String? = null,
+        cni: String? = null,
+        workers: List<String> = emptyList(),
+        sharedImageStore: Boolean = false,
+        remove: Boolean = false,
+        cpus: String? = null,
+        memory: String? = null,
+        scheme: String? = null,
+        maxConcurrentDownloads: Int? = null,
+    ) {
+        val args = buildList {
+            addAll(listOf("cluster", "create"))
             name?.let { addAll(listOf("--name", it)) }
             nodeImage?.let { addAll(listOf("--node-image", it)) }
+            cni?.let { addAll(listOf("--cni", it)) }
+            workers.forEach { addAll(listOf("--workers", it)) }
+            if (sharedImageStore) add("--shared-image-store")
             if (remove) add("--rm")
+            cpus?.let { addAll(listOf("--cpus", it)) }
+            memory?.let { addAll(listOf("--memory", it)) }
+            scheme?.let { addAll(listOf("--scheme", it)) }
+            maxConcurrentDownloads?.let { addAll(listOf("--max-concurrent-downloads", it.toString())) }
         }
         executor.execOrThrow(args, timeoutMs = 180_000)
     }
 
-    suspend fun start(name: String? = null) {
-        executor.execOrThrow(listOf("k8s", "start") + (name?.let { listOf("--name", it) } ?: emptyList()))
-    }
-
     suspend fun delete(name: String? = null) {
-        executor.execOrThrow(listOf("k8s", "delete") + (name?.let { listOf("--name", it) } ?: emptyList()))
-    }
-
-    suspend fun loadImage(reference: String, name: String? = null, platform: String? = null) {
         val args = buildList {
-            addAll(listOf("k8s", "load-image"))
+            addAll(listOf("cluster", "delete"))
             name?.let { addAll(listOf("--name", it)) }
-            platform?.let { addAll(listOf("--platform", it)) }
-            add(reference)
         }
-        executor.execOrThrow(args, timeoutMs = 120_000)
+        executor.execOrThrow(args)
     }
 
     suspend fun writeConfig(name: String? = null, kubeconfig: String? = null) {
         val args = buildList {
-            addAll(listOf("k8s", "write-config"))
+            addAll(listOf("cluster", "write-config"))
             name?.let { addAll(listOf("--name", it)) }
             kubeconfig?.let { addAll(listOf("--kubeconfig", it)) }
         }

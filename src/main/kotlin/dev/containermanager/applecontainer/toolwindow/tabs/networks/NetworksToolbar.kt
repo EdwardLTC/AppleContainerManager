@@ -53,14 +53,14 @@ class NetworksToolbar(private val project: Project, private val selectedNetworks
         ) { runtime.refreshNow() }
     }
 
-    private fun deleteNetworks() {
+    internal fun deleteNetworks() {
         val networks = selectedNetworks()
         if (networks.isNotEmpty() && confirm("Delete ${networks.size} network(s)?")) {
             taskRunner.run(deleteButton, onFinished = ::updateButtons) { runtime.cli.networks.delete(networks.map { it.name }) }
         }
     }
 
-    private fun inspectNetworks() {
+    internal fun inspectNetworks() {
         val networks = selectedNetworks()
         if (networks.isNotEmpty()) taskRunner.run(inspectButton, refreshAfter = false, onFinished = ::updateButtons) {
             openJsonPreview(project, "network-inspect.json", runtime.cli.networks.inspect(networks.map { it.name }))

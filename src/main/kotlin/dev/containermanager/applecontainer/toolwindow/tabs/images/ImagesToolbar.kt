@@ -108,7 +108,7 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
         }
     }
 
-    private fun runImage() {
+    internal fun runImage() {
         val image = selectedImages().singleOrNull() ?: return
         val dialog = RunImageDialog(project, image, runtime.snapshot.value.volumes, runtime.snapshot.value.networks)
         if (dialog.showAndGet()) ConsoleRunner.runInConsole(
@@ -118,7 +118,7 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
         ) { runtime.requestRefresh() }
     }
 
-    private fun pushImage() {
+    internal fun pushImage() {
         val image = selectedImages().singleOrNull() ?: return
         ConsoleRunner.runInConsole(
             project,
@@ -127,7 +127,7 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
         )
     }
 
-    private fun tagImage() {
+    internal fun tagImage() {
         val image = selectedImages().singleOrNull() ?: return
         val tag = Messages.showInputDialog(
             project,
@@ -141,7 +141,7 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
         ) { runtime.cli.images.tag(image.reference, tag) }
     }
 
-    private fun deleteImages() {
+    internal fun deleteImages() {
         val images = selectedImages()
         if (images.isNotEmpty() && confirm("Delete ${images.size} image(s)?")) {
             taskRunner.run(
@@ -151,7 +151,7 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
         }
     }
 
-    private fun inspectImages() {
+    internal fun inspectImages() {
         val images = selectedImages()
         if (images.isNotEmpty()) taskRunner.run(inspectButton, refreshAfter = false, onFinished = ::updateButtons) {
             openJsonPreview(project, "image-inspect.json", runtime.cli.images.inspect(images.map { it.reference }))

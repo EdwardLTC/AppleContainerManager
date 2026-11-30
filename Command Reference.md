@@ -1,7 +1,7 @@
+# Container CLI Command Reference
+
 > [!IMPORTANT]
-> This file contains documentation for the CURRENT BRANCH. To find documentation for official releases, find the target
-release on the [Release Page](https://github.com/apple/container/releases) and click the tag corresponding to your
-release version.
+> This file contains documentation for the CURRENT BRANCH. To find documentation for official releases, find the target release on the [Release Page](https://github.com/apple/container/releases) and click the tag corresponding to your release version. 
 >
 > Example: [release 0.4.1 tag](https://github.com/apple/container/tree/0.4.1)
 
@@ -11,9 +11,7 @@ Command availability may vary depending on your macOS version.
 
 ### `container run`
 
-Runs a container from an image. If a command is provided, it will execute inside the container; otherwise the image's
-default command runs. By default the container runs in the foreground and stdin remains closed unless `-i`/
-`--interactive` is specified.
+Runs a container from an image. If a command is provided, it will execute inside the container; otherwise the image's default command runs. By default the container runs in the foreground and stdin remains closed unless `-i`/`--interactive` is specified.
 
 **Usage**
 
@@ -23,93 +21,74 @@ container run [<options>] <image> [<arguments> ...]
 
 **Arguments**
 
-* `<image>`: Image name
-* `<arguments>`: Container init process arguments
+*   `<image>`: Image name
+*   `<arguments>`: Container init process arguments
 
 **Process Options**
 
-* `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
-* `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank
-  lines)
-* `--gid <gid>`: Set the group ID for the process
-* `-i, --interactive`: Keep the standard input open even if not attached
-* `-t, --tty`: Open a TTY with the process
-* `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
-* `--uid <uid>`: Set the user ID for the process
-* `--ulimit <limit>`: Set resource limits (format: `<type>=<soft>[:<hard>]`)
-* `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
+*   `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
+*   `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank lines)
+*   `--gid <gid>`: Set the group ID for the process
+*   `-i, --interactive`: Keep the standard input open even if not attached
+*   `-t, --tty`: Open a TTY with the process
+*   `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
+*   `--uid <uid>`: Set the user ID for the process
+*   `--ulimit <limit>`: Set resource limits (format: `<type>=<soft>[:<hard>]`)
+*   `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
 
 **Resource Options**
 
-* `-c, --cpus <cpus>`: Number of CPUs to allocate to the container
-* `-m, --memory <memory>`: Amount of memory (1MiByte granularity), with optional K, M, G, T, or P suffix
+*   `-c, --cpus <cpus>`: Number of CPUs to allocate to the container
+*   `-m, --memory <memory>`: Amount of memory (1MiByte granularity), with optional K, M, G, T, or P suffix
 
 **Management Options**
 
-* `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: arm64)
-* `--cap-add <cap>`: Add a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
-* `--cap-drop <cap>`: Drop a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
-* `--cidfile <cidfile>`: Write the container ID to the path provided
-* `-d, --detach`: Run the container and detach from the process
-* `--dns <ip>`: DNS nameserver IP address
-* `--dns-domain <domain>`: Default DNS domain
-* `--dns-option <option>`: DNS options
-* `--dns-search <domain>`: DNS search domains
-* `--entrypoint <cmd>`: Override the entrypoint of the image
-* `--init`: Run an init process inside the container that forwards signals and reaps processes
-* `--init-image <image>`: Use a custom init image instead of the default. This allows customizing boot-time behavior
-  before the OCI container starts, such as running VM-level daemons, configuring eBPF filters, or debugging the init
-  process.
-* `-k, --kernel <path>`: Set a custom kernel path
-* `-l, --label <label>`: Add a key=value label to the container
-* `--masked-path <path>`: **Experimental.** Hide a path inside the container, in addition to the runtime defaults (or
-  `NONE` to clear prior values and the defaults)
-* `--mount <mount>`: Add a mount to the container (format: type=<>,source=<>,target=<>,readonly)
-* `--name <name>`: Use the specified name as the container ID
-* `--network <network>`: Attach the container to a network (format: `<name>[,mac=XX:XX:XX:XX:XX:XX][,mtu=VALUE]`)
-* `--no-dns`: Do not configure DNS in the container
-* `--os <os>`: Set OS if image can target multiple operating systems (default: linux)
-* `-p, --publish <spec>`: Publish a port from container to host (format: [host-ip:]host-port:container-port[/protocol])
-* `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch
-* `--publish-socket <spec>`: Publish a socket from container to host (format: host_path:container_path)
-* `--read-only`: Mount the container's root filesystem as read-only
-* `--read-only-path <path>`: **Experimental.** Mark a path inside the container read-only, in addition to the runtime
-  defaults (or `NONE` to clear prior values and the defaults)
-* `--rm, --remove`: Remove the container after it stops
-* `--rosetta`: Enable Rosetta in the container
-* `--runtime`: Set the runtime handler for the container (default: container-runtime-linux)
-* `--ssh`: Forward SSH agent socket to container
-* `--shm-size <shm-size>`: Size of `/dev/shm` (e.g. 64M, 1G)
-* `--tmpfs <tmpfs>`: Add a tmpfs mount to the container at the given path
-* `-v, --volume <volume>`: Bind mount a volume into the container
-* `--virtualization`: Expose virtualization capabilities to the container (requires host and guest support)
+*   `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: from image, else host architecture)
+*   `--cap-add <cap>`: Add a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
+*   `--cap-drop <cap>`: Drop a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
+*   `--cidfile <cidfile>`: Write the container ID to the path provided
+*   `-d, --detach`: Run the container and detach from the process
+*   `--dns <ip>`: DNS nameserver IP address
+*   `--dns-domain <domain>`: Default DNS domain
+*   `--dns-option <option>`: DNS options
+*   `--dns-search <domain>`: DNS search domains
+*   `--entrypoint <cmd>`: Override the entrypoint of the image
+*   `--init`: Run an init process inside the container that forwards signals and reaps processes
+*   `--init-image <image>`: Use a custom init image instead of the default. This allows customizing boot-time behavior before the OCI container starts, such as running VM-level daemons, configuring eBPF filters, or debugging the init process.
+*   `-k, --kernel <path>`: Set a custom kernel path
+*   `--kernel-arg <arg>`: Append a raw boot argument to the kernel command line (repeatable).
+*   `-l, --label <label>`: Add a key=value label to the container
+*   `--masked-path <path>`: **Experimental.** Hide a path inside the container, in addition to the runtime defaults (or `NONE` to clear prior values and the defaults)
+*   `--mount <mount>`: Add a mount to the container (format: type=<>,source=<>,target=<>,readonly)
+*   `--name <name>`: Use the specified name as the container ID
+*   `--network <network>`: Attach the container to a network (format: `<name>[,mac=XX:XX:XX:XX:XX:XX][,mtu=VALUE][,alias=NAME]...`). Use `alias` to give the container additional DNS names; see [Give a container additional DNS names](networking.md#give-a-container-additional-dns-names)
+*   `--no-dns`: Do not configure DNS in the container
+*   `--os <os>`: Set OS if image can target multiple operating systems (default: from image, else linux)
+*   `-p, --publish <spec>`: Publish a port from container to host (format: [host-ip:]host-port:container-port[/protocol])
+*   `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch; CONTAINER_DEFAULT_PLATFORM sets the default
+*   `--publish-socket <spec>`: Publish a socket from container to host (format: host_path:container_path)
+*   `--read-only`: Mount the container's root filesystem as read-only
+*   `--read-only-path <path>`: **Experimental.** Mark a path inside the container read-only, in addition to the runtime defaults (or `NONE` to clear prior values and the defaults)
+*   `--rm, --remove`: Remove the container after it stops
+*   `--rosetta`: Enable Rosetta in the container
+*   `--runtime`: Set the runtime handler for the container (default: container-runtime-<os>)
+*   `--ssh`: Forward SSH agent socket to container
+*   `--shm-size <shm-size>`: Size of `/dev/shm` (e.g. 64M, 1G)
+*   `--tmpfs <tmpfs>`: Add a tmpfs mount to the container at the given path
+*   `-v, --volume <volume>`: Bind mount a volume into the container
+*   `--virtualization`: Expose virtualization capabilities to the container (requires host and guest support)
 
 **Registry Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
-
-    * **Behavior of `auto`**
-
-      When `auto` is selected, the target registry is considered **internal/local** if the registry host matches any of
-      these criteria:
-        - The host is a loopback address (e.g., `localhost`, `127.*`)
-        - The host is within the `RFC1918` private IP ranges:
-            - `10.*.*.*`
-            - `192.168.*.*`
-            - `172.16.*.*` through `172.31.*.*`
-        - The host ends with the machine's default container DNS domain (as defined in `DNSConfig.defaultDomain`,
-          located [here](../Sources/ContainerPersistence/ContainerSystemConfig.swift))
-
-      For internal/local registries, the client uses **HTTP**. Otherwise, it uses **HTTPS**.
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
 
 **Progress Options**
 
-* `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
+*   `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
 
 **Image Fetch Options**
 
-* `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
+*   `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
 
 **Examples**
 
@@ -126,6 +105,9 @@ container run -e NODE_ENV=production --cpus 2 --memory 1G node:18
 # run a container with a specific MAC address
 container run --network default,mac=02:42:ac:11:00:02 ubuntu:latest
 
+# run a container that also answers to api.test and to every name below gateway.test
+container run --name gateway --network default,alias=api.test,alias=.gateway.test nginx:latest
+
 # run a container with an init process to reap zombies and forward signals
 container run --init ubuntu:latest my-app
 
@@ -135,12 +117,9 @@ container run --init-image local/custom-init:latest ubuntu:latest
 
 ### `container build`
 
-Builds an OCI image from a local build context. It reads a Dockerfile (default `Dockerfile`) or Containerfile and
-produces an image tagged with `-t` option. The build runs in isolation using BuildKit, and resource limits may be set
-for the build process itself.
+Builds an OCI image from a local build context. It reads a Dockerfile (default `Dockerfile`) or Containerfile and produces an image tagged with `-t` option. The build runs in isolation using BuildKit, and resource limits may be set for the build process itself.
 
-When no `-f/--file` is specified, the build command will look for `Dockerfile` first, then fall back to `Containerfile`
-if `Dockerfile` is not found.
+When no `-f/--file` is specified, the build command will look for `Dockerfile` first, then fall back to `Containerfile` if `Dockerfile` is not found.
 
 **Usage**
 
@@ -150,34 +129,32 @@ container build [<options>] [<context-dir>]
 
 **Arguments**
 
-* `<context-dir>`: Build directory (default: .)
+*   `<context-dir>`: Build directory (default: .)
 
 **Options**
 
-* `-a, --arch <value>`: Add the architecture type to the build
-* `--build-arg <key=val>`: Set build-time variables
-* `-c, --cpus <cpus>`: Number of CPUs to allocate to the builder container (default: 2)
-* `--dns <ip>`: DNS nameserver IP address
-* `--dns-domain <domain>`: Default DNS domain
-* `--dns-option <option>`: DNS options
-* `--dns-search <domain>`: DNS search domains
-* `-f, --file <path>`: Path to Dockerfile
-* `-l, --label <key=val>`: Set a label
-* `-m, --memory <memory>`: Amount of builder container memory (1MiByte granularity), with optional K, M, G, T, or P
-  suffix (default: 2048MB)
-* `--no-cache`: Do not use cache
-* `-o, --output <value>`: Output configuration for the build (format: type=<oci|tar|local>[,dest=]) (default: type=oci)
-* `--os <value>`: Add the OS type to the build
-* `--platform <platform>`: Add the platform to the build (format: os/arch[/variant], takes precedence over --os and
-  --arch)
-* `--progress <type>`: Progress type (format: auto|plain|tty) (default: auto)
-* `--pull`: Pull latest image
-* `-q, --quiet`: Suppress build output
-* `--secret <id=key,...>`: Set build-time secrets (format: id=<key>[,env=<ENV_VAR>|,src=<local/path>])
-* `--ssh <default>`: Forward SSH agent authentication to the build. Only `--ssh default` is currently supported.
-* `-t, --tag <name>`: Name for the built image (can be specified multiple times)
-* `--target <stage>`: Set the target build stage
-* `--vsock-port <port>`: Builder shim vsock port (default: 8088)
+*   `-a, --arch <value>`: Add the architecture type to the build
+*   `--build-arg <key=val>`: Set build-time variables
+*   `-c, --cpus <cpus>`: Number of CPUs to allocate to the builder container (default: 2)
+*   `--dns <ip>`: DNS nameserver IP address
+*   `--dns-domain <domain>`: Default DNS domain
+*   `--dns-option <option>`: DNS options
+*   `--dns-search <domain>`: DNS search domains
+*   `-f, --file <path>`: Path to Dockerfile
+*   `-l, --label <key=val>`: Set a label
+*   `-m, --memory <memory>`: Amount of builder container memory (1MiByte granularity), with optional K, M, G, T, or P suffix (default: 2048MB)
+*   `--no-cache`: Do not use cache
+*   `-o, --output <value>`: Output configuration for the build (format: type=<oci|tar|local>[,dest=]) (default: type=oci)
+*   `--os <value>`: Add the OS type to the build
+*   `--platform <platform>`: Add the platform to the build (format: os/arch[/variant], takes precedence over --os and --arch)
+*   `--progress <type>`: Progress type (format: auto|plain|tty) (default: auto)
+*   `--pull`: Pull latest image
+*   `-q, --quiet`: Suppress build output
+*   `--secret <id=key,...>`: Set build-time secrets (format: id=<key>[,env=<ENV_VAR>|,src=<local/path>])
+*   `--ssh <default>`: Forward SSH agent authentication to the build. Only `--ssh default` is currently supported.
+*   `-t, --tag <name>`: Name for the built image (can be specified multiple times)
+*   `--target <stage>`: Set the target build stage
+*   `--vsock-port <port>`: Builder shim vsock port (default: 8088)
 
 **Examples**
 
@@ -202,8 +179,7 @@ container build -t my-app:latest -t my-app:v1.0.0 -t my-app:stable .
 
 ### `container create`
 
-Creates a container from an image without starting it. This command accepts most of the same process/resource/management
-flags as `container run`, but leaves the container stopped after creation.
+Creates a container from an image without starting it. This command accepts most of the same process/resource/management flags as `container run`, but leaves the container stopped after creation.
 
 **Usage**
 
@@ -213,75 +189,70 @@ container create [<options>] <image> [<arguments> ...]
 
 **Arguments**
 
-* `<image>`: Image name
-* `<arguments>`: Container init process arguments
+*   `<image>`: Image name
+*   `<arguments>`: Container init process arguments
 
 **Process Options**
 
-* `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
-* `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank
-  lines)
-* `--gid <gid>`: Set the group ID for the process
-* `-i, --interactive`: Keep the standard input open even if not attached
-* `-t, --tty`: Open a TTY with the process
-* `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
-* `--uid <uid>`: Set the user ID for the process
-* `--ulimit <limit>`: Set resource limits (format: `<type>=<soft>[:<hard>]`)
-* `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
+*   `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
+*   `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank lines)
+*   `--gid <gid>`: Set the group ID for the process
+*   `-i, --interactive`: Keep the standard input open even if not attached
+*   `-t, --tty`: Open a TTY with the process
+*   `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
+*   `--uid <uid>`: Set the user ID for the process
+*   `--ulimit <limit>`: Set resource limits (format: `<type>=<soft>[:<hard>]`)
+*   `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
 
 **Resource Options**
 
-* `-c, --cpus <cpus>`: Number of CPUs to allocate to the container
-* `-m, --memory <memory>`: Amount of memory (1MiByte granularity), with optional K, M, G, T, or P suffix
+*   `-c, --cpus <cpus>`: Number of CPUs to allocate to the container
+*   `-m, --memory <memory>`: Amount of memory (1MiByte granularity), with optional K, M, G, T, or P suffix
 
 **Management Options**
 
-* `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: arm64)
-* `--cap-add <cap>`: Add a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
-* `--cap-drop <cap>`: Drop a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
-* `--cidfile <cidfile>`: Write the container ID to the path provided
-* `-d, --detach`: Run the container and detach from the process
-* `--dns <ip>`: DNS nameserver IP address
-* `--dns-domain <domain>`: Default DNS domain
-* `--dns-option <option>`: DNS options
-* `--dns-search <domain>`: DNS search domains
-* `--entrypoint <cmd>`: Override the entrypoint of the image
-* `--init`: Run an init process inside the container that forwards signals and reaps processes
-* `--init-image <image>`: Use a custom init image instead of the default. This allows customizing boot-time behavior
-  before the OCI container starts, such as running VM-level daemons, configuring eBPF filters, or debugging the init
-  process.
-* `-k, --kernel <path>`: Set a custom kernel path
-* `-l, --label <label>`: Add a key=value label to the container
-* `--masked-path <path>`: **Experimental.** Hide a path inside the container, in addition to the runtime defaults (or
-  `NONE` to clear prior values and the defaults)
-* `--mount <mount>`: Add a mount to the container (format: type=<>,source=<>,target=<>,readonly)
-* `--name <name>`: Use the specified name as the container ID
-* `--network <network>`: Attach the container to a network (format: `<name>[,mac=XX:XX:XX:XX:XX:XX][,mtu=VALUE]`)
-* `--no-dns`: Do not configure DNS in the container
-* `--os <os>`: Set OS if image can target multiple operating systems (default: linux)
-* `-p, --publish <spec>`: Publish a port from container to host (format: [host-ip:]host-port:container-port[/protocol])
-* `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch
-* `--publish-socket <spec>`: Publish a socket from container to host (format: host_path:container_path)
-* `--read-only`: Mount the container's root filesystem as read-only
-* `--read-only-path <path>`: **Experimental.** Mark a path inside the container read-only, in addition to the runtime
-  defaults (or `NONE` to clear prior values and the defaults)
-* `--rm, --remove`: Remove the container after it stops
-* `--rosetta`: Enable Rosetta in the container
-* `--runtime`: Set the runtime handler for the container (default: container-runtime-linux)
-* `--ssh`: Forward SSH agent socket to container
-* `--shm-size <shm-size>`: Size of `/dev/shm` (e.g. 64M, 1G)
-* `--tmpfs <tmpfs>`: Add a tmpfs mount to the container at the given path
-* `-v, --volume <volume>`: Bind mount a volume into the container
-* `--virtualization`: Expose virtualization capabilities to the container (requires host and guest support)
+*   `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: from image, else host architecture)
+*   `--cap-add <cap>`: Add a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
+*   `--cap-drop <cap>`: Drop a Linux capability (e.g. `CAP_NET_RAW`, `NET_RAW`, or `ALL`)
+*   `--cidfile <cidfile>`: Write the container ID to the path provided
+*   `-d, --detach`: Run the container and detach from the process
+*   `--dns <ip>`: DNS nameserver IP address
+*   `--dns-domain <domain>`: Default DNS domain
+*   `--dns-option <option>`: DNS options
+*   `--dns-search <domain>`: DNS search domains
+*   `--entrypoint <cmd>`: Override the entrypoint of the image
+*   `--init`: Run an init process inside the container that forwards signals and reaps processes
+*   `--init-image <image>`: Use a custom init image instead of the default. This allows customizing boot-time behavior before the OCI container starts, such as running VM-level daemons, configuring eBPF filters, or debugging the init process.
+*   `-k, --kernel <path>`: Set a custom kernel path
+*   `--kernel-arg <arg>`: Append a raw boot argument to the kernel command line (repeatable).
+*   `-l, --label <label>`: Add a key=value label to the container
+*   `--masked-path <path>`: **Experimental.** Hide a path inside the container, in addition to the runtime defaults (or `NONE` to clear prior values and the defaults)
+*   `--mount <mount>`: Add a mount to the container (format: type=<>,source=<>,target=<>,readonly)
+*   `--name <name>`: Use the specified name as the container ID
+*   `--network <network>`: Attach the container to a network (format: `<name>[,mac=XX:XX:XX:XX:XX:XX][,mtu=VALUE][,alias=NAME]...`). Use `alias` to give the container additional DNS names; see [Give a container additional DNS names](networking.md#give-a-container-additional-dns-names)
+*   `--no-dns`: Do not configure DNS in the container
+*   `--os <os>`: Set OS if image can target multiple operating systems (default: from image, else linux)
+*   `-p, --publish <spec>`: Publish a port from container to host (format: [host-ip:]host-port:container-port[/protocol])
+*   `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch; CONTAINER_DEFAULT_PLATFORM sets the default
+*   `--publish-socket <spec>`: Publish a socket from container to host (format: host_path:container_path)
+*   `--read-only`: Mount the container's root filesystem as read-only
+*   `--read-only-path <path>`: **Experimental.** Mark a path inside the container read-only, in addition to the runtime defaults (or `NONE` to clear prior values and the defaults)
+*   `--rm, --remove`: Remove the container after it stops
+*   `--rosetta`: Enable Rosetta in the container
+*   `--runtime`: Set the runtime handler for the container (default: container-runtime-<os>)  
+*   `--ssh`: Forward SSH agent socket to container
+*   `--shm-size <shm-size>`: Size of `/dev/shm` (e.g. 64M, 1G)
+*   `--tmpfs <tmpfs>`: Add a tmpfs mount to the container at the given path
+*   `-v, --volume <volume>`: Bind mount a volume into the container
+*   `--virtualization`: Expose virtualization capabilities to the container (requires host and guest support)
 
 **Registry Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
 
 **Image Fetch Options**
 
-* `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
+*   `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
 
 ### `container start`
 
@@ -295,17 +266,16 @@ container start [--attach] [--interactive] [--debug] <container-id>
 
 **Arguments**
 
-* `<container-id>`: Container ID
+*   `<container-id>`: Container ID
 
 **Options**
 
-* `-a, --attach`: Attach stdout/stderr
-* `-i, --interactive`: Attach stdin
+*   `-a, --attach`: Attach stdout/stderr
+*   `-i, --interactive`: Attach stdin
 
 ### `container stop`
 
-Stops running containers gracefully by sending a signal. A timeout can be specified before a SIGKILL is issued. If no
-containers are specified, nothing is stopped unless `--all` is used.
+Stops running containers gracefully by sending a signal. A timeout can be specified before a SIGKILL is issued. If no containers are specified, nothing is stopped unless `--all` is used.
 
 **Usage**
 
@@ -315,18 +285,17 @@ container stop [--all] [--signal <signal>] [--time <time>] [--debug] [<container
 
 **Arguments**
 
-* `<container-ids>`: Container IDs
+*   `<container-ids>`: Container IDs
 
 **Options**
 
-* `-a, --all`: Stop all running containers
-* `-s, --signal <signal>`: Signal to send to the containers (default: SIGTERM)
-* `-t, --time <time>`: Seconds to wait before killing the containers (default: 5)
+*   `-a, --all`: Stop all running containers
+*   `-s, --signal <signal>`: Signal to send to the containers (default: SIGTERM)
+*   `-t, --time <time>`: Seconds to wait before killing the containers (default: 5)
 
 ### `container kill`
 
-Immediately kills running containers by sending a signal (defaults to `KILL`). Use with caution: it does not allow for
-graceful shutdown.
+Immediately kills running containers by sending a signal (defaults to `KILL`). Use with caution: it does not allow for graceful shutdown.
 
 **Usage**
 
@@ -336,17 +305,16 @@ container kill [--all] [--signal <signal>] [--debug] [<container-ids> ...]
 
 **Arguments**
 
-* `<container-ids>`: Container IDs
+*   `<container-ids>`: Container IDs
 
 **Options**
 
-* `-a, --all`: Kill or signal all running containers
-* `-s, --signal <signal>`: Signal to send to the container (s) (default: KILL)
+*   `-a, --all`: Kill or signal all running containers
+*   `-s, --signal <signal>`: Signal to send to the container(s) (default: KILL)
 
 ### `container delete (rm)`
 
-Deletes one or more containers. If the container is running, you may force deletion with `--force`. Without a container
-ID, nothing happens unless `--all` is supplied.
+Deletes one or more containers. If the container is running, you may force deletion with `--force`. Without a container ID, nothing happens unless `--all` is supplied.
 
 **Usage**
 
@@ -356,12 +324,12 @@ container delete [--all] [--force] [--debug] [<container-ids> ...]
 
 **Arguments**
 
-* `<container-ids>`: Container IDs
+*   `<container-ids>`: Container IDs
 
 **Options**
 
-* `-a, --all`: Delete all containers
-* `-f, --force`: Delete containers even if they are running
+*   `-a, --all`: Delete all containers
+*   `-f, --force`: Delete containers even if they are running
 
 ### `container list (ls)`
 
@@ -375,14 +343,13 @@ container list [--all] [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `-a, --all`: Include containers that are not running
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the container ID
+*   `-a, --all`: Include containers that are not running
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the container ID
 
 ### `container exec`
 
-Executes a command inside a running container. It uses the same process flags as `container run` to control environment,
-user, and TTY settings.
+Executes a command inside a running container. It uses the same process flags as `container run` to control environment, user, and TTY settings.
 
 **Usage**
 
@@ -392,29 +359,53 @@ container exec [--detach] [--env <env> ...] [--env-file <env-file> ...] [--gid <
 
 **Arguments**
 
-* `<container-id>`: Container ID
-* `<arguments>`: New process arguments
+*   `<container-id>`: Container ID
+*   `<arguments>`: New process arguments
 
 **Options**
 
-* `-d, --detach`: Run the process and detach from it
+*   `-d, --detach`: Run the process and detach from it
 
 **Process Options**
 
-* `-e, --env <env>`: Set environment variables (format: key=value)
-* `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank
-  lines)
-* `--gid <gid>`: Set the group ID for the process
-* `-i, --interactive`: Keep the standard input open even if not attached
-* `-t, --tty`: Open a TTY with the process
-* `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
-* `--uid <uid>`: Set the user ID for the process
-* `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
+*   `-e, --env <env>`: Set environment variables (format: key=value)
+*   `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank lines)
+*   `--gid <gid>`: Set the group ID for the process
+*   `-i, --interactive`: Keep the standard input open even if not attached
+*   `-t, --tty`: Open a TTY with the process
+*   `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
+*   `--uid <uid>`: Set the user ID for the process
+*   `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
+
+### `container commit`
+
+Creates a new image from a container's filesystem. For running containers, commit automatically takes a runtime snapshot to preserve consistency.
+
+**Usage**
+
+```bash
+container commit [--debug] <container-id> <reference>
+```
+
+**Arguments**
+
+*   `<container-id>`: Container ID
+*   `<reference>`: Image reference for the committed image
+
+**Examples**
+
+```bash
+# commit a stopped container to a new image
+container stop mycontainer
+container commit mycontainer myimage:latest
+
+# commit a running container
+container commit mycontainer myimage:latest
+```
 
 ### `container export`
 
-Exports a container's filesystem as a tar archive. For running containers, export automatically takes a runtime snapshot
-to preserve consistency. If no output file is specified, the tar stream is written to stdout.
+Exports a container's filesystem as a tar archive. For running containers, export automatically takes a runtime snapshot to preserve consistency. If no output file is specified, the tar stream is written to stdout.
 
 **Usage**
 
@@ -424,11 +415,11 @@ container export [-o <output>] [--debug] <container-id>
 
 **Arguments**
 
-* `<container-id>`: Container ID
+*   `<container-id>`: Container ID
 
 **Options**
 
-* `-o, --output <output>`: Pathname for the saved container filesystem (defaults to stdout)
+*   `-o, --output <output>`: Pathname for the saved container filesystem (defaults to stdout)
 
 **Examples**
 
@@ -441,10 +432,33 @@ container export -o mycontainer.tar mycontainer
 container export mycontainer > mycontainer.tar
 ```
 
+### `container clean`
+
+Cleans unused space on the root filesystem and each named volume mount in one or more running containers. The command only works while the container is running.
+
+**Usage**
+
+```bash
+container clean [--debug] <container-ids> ...
+```
+
+**Arguments**
+
+*   `<container-ids>`: Container IDs
+
+**Examples**
+
+```bash
+# clean a single running container
+container clean mycontainer
+
+# clean multiple running containers
+container clean mycontainer1 mycontainer2
+```
+
 ### `container logs`
 
-Fetches logs from a container. You can follow the logs (`-f`/`--follow`), restrict the number of lines shown, or view
-boot logs.
+Fetches logs from a container. You can follow the logs (`-f`/`--follow`), restrict the number of lines shown, or view boot logs.
 
 **Usage**
 
@@ -454,13 +468,13 @@ container logs [--boot] [--follow] [-n <n>] [--debug] <container-id>
 
 **Arguments**
 
-* `<container-id>`: Container ID
+*   `<container-id>`: Container ID
 
 **Options**
 
-* `--boot`: Display the boot log for the container instead of stdio
-* `-f, --follow`: Follow log output
-* `-n <n>`: Number of lines to show from the end of the logs. If not provided this will print all of the logs
+*   `--boot`: Display the boot log for the container instead of stdio
+*   `-f, --follow`: Follow log output
+*   `-n <n>`: Number of lines to show from the end of the logs. If not provided this will print all of the logs
 
 ### `container inspect`
 
@@ -474,7 +488,7 @@ container inspect [--debug] <container-ids> ...
 
 **Arguments**
 
-* `<container-ids>`: Container IDs
+*   `<container-ids>`: Container IDs
 
 **Options**
 
@@ -482,9 +496,7 @@ No options.
 
 ### `container stats`
 
-Displays real-time resource usage statistics for containers. Shows CPU percentage, memory usage, network I/O, block I/O,
-and process count. By default, continuously updates statistics in an interactive display (like `top`). Use `--no-stream`
-for a single snapshot.
+Displays real-time resource usage statistics for containers. Shows CPU percentage, memory usage, network I/O, block I/O, and process count. By default, continuously updates statistics in an interactive display (like `top`). Use `--no-stream` for a single snapshot.
 
 **Usage**
 
@@ -494,12 +506,12 @@ container stats [--format <format>] [--no-stream] [--debug] [<container-ids> ...
 
 **Arguments**
 
-* `<container-ids>`: Container IDs or names (optional, shows all running containers if not specified)
+*   `<container-ids>`: Container IDs or names (optional, shows all running containers if not specified)
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `--no-stream`: Disable streaming stats and only pull the first result
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `--no-stream`: Disable streaming stats and only pull the first result
 
 **Examples**
 
@@ -519,8 +531,7 @@ container stats --format json --no-stream web
 
 ### `container copy (cp)`
 
-Copies files between a container and the local filesystem. The container must be running. One of the source or
-destination must be a container reference in the form `container_id:path`.
+Copies files between a container and the local filesystem. The container must be running. One of the source or destination must be a container reference in the form `container_id:path`.
 
 **Usage**
 
@@ -530,13 +541,13 @@ container copy [--debug] <source> <destination>
 
 **Arguments**
 
-* `<source>`: Source path (local path or `container_id:path`)
-* `<destination>`: Destination path (local path or `container_id:path`)
+*   `<source>`: Source path (local path or `container_id:path`)
+*   `<destination>`: Destination path (local path or `container_id:path`)
 
 **Path Format**
 
-* Local path: `/path/to/file` or `relative/path`
-* Container path: `container_id:/path/in/container`
+*   Local path: `/path/to/file` or `relative/path`
+*   Container path: `container_id:/path/in/container`
 
 **Examples**
 
@@ -569,8 +580,7 @@ No options.
 
 ### `container image list (ls)`
 
-Lists local images. Verbose output provides additional details such as image ID, creation time and full size; formatted
-output provides the same data in machine-readable form.
+Lists local images. Verbose output provides additional details such as image ID, creation time and full size; formatted output provides the same data in machine-readable form.
 
 **Usage**
 
@@ -580,9 +590,9 @@ container image list [--format <format>] [--quiet] [--verbose] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the image name
-* `-v, --verbose`: Verbose output
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the image name
+*   `-v, --verbose`: Verbose output
 
 ### `container image pull`
 
@@ -596,23 +606,20 @@ container image pull [--scheme <scheme>] [--progress <type>] [--max-concurrent-d
 
 **Arguments**
 
-* `<reference>`: Image reference to pull
+*   `<reference>`: Image reference to pull
 
 **Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
-* `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
-* `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
-* `-a, --arch <arch>`: Limit the pull to the specified architecture
-* `--os <os>`: Limit the pull to the specified OS
-* `--platform <platform>`: Limit the pull to the specified platform (format: os/arch[/variant], takes precedence over
-  --os and --arch)
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
+*   `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
+*   `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
+*   `-a, --arch <arch>`: Limit the pull to the specified architecture
+*   `--os <os>`: Limit the pull to the specified OS
+*   `--platform <platform>`: Limit the pull to the specified platform (format: os/arch[/variant], takes precedence over --os and --arch)
 
 ### `container image push`
 
-Pushes an image to a registry. The flags mirror those for `image pull` with the addition of specifying a platform for
-multi-platform images.
+Pushes an image to a registry. The flags mirror those for `image pull` with the addition of specifying a platform for multi-platform images.
 
 **Usage**
 
@@ -622,17 +629,15 @@ container image push [--scheme <scheme>] [--progress <type>] [--arch <arch>] [--
 
 **Arguments**
 
-* `<reference>`: Image reference to push
+*   `<reference>`: Image reference to push
 
 **Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
-* `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
-* `-a, --arch <arch>`: Limit the push to the specified architecture
-* `--os <os>`: Limit the push to the specified OS
-* `--platform <platform>`: Limit the push to the specified platform (format: os/arch[/variant], takes precedence over
-  --os and --arch)
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
+*   `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
+*   `-a, --arch <arch>`: Limit the push to the specified architecture
+*   `--os <os>`: Limit the push to the specified OS
+*   `--platform <platform>`: Limit the push to the specified platform (format: os/arch[/variant], takes precedence over --os and --arch)
 
 ### `container image save`
 
@@ -646,15 +651,14 @@ container image save [--arch <arch>] [--os <os>] --output <output> [--platform <
 
 **Arguments**
 
-* `<references>`: Image references to save
+*   `<references>`: Image references to save
 
 **Options**
 
-* `-a, --arch <arch>`: Architecture for the saved image
-* `--os <os>`: OS for the saved image
-* `-o, --output <output>`: Pathname for the saved image
-* `--platform <platform>`: Platform for the saved image (format: os/arch[/variant], takes precedence over --os and
-  --arch)
+*   `-a, --arch <arch>`: Architecture for the saved image
+*   `--os <os>`: OS for the saved image
+*   `-o, --output <output>`: Pathname for the saved image
+*   `--platform <platform>`: Platform for the saved image (format: os/arch[/variant], takes precedence over --os and --arch)
 
 ### `container image load`
 
@@ -668,8 +672,8 @@ container image load --input <input> [--force] [--debug]
 
 **Options**
 
-* `-i, --input <input>`: Path to the image tar archive
-* `-f, --force`: Load images even if invalid member files are detected
+*   `-i, --input <input>`: Path to the image tar archive
+*   `-f, --force`: Load images even if invalid member files are detected
 
 ### `container image tag`
 
@@ -683,8 +687,8 @@ container image tag <source> <target> [--debug]
 
 **Arguments**
 
-* `<source>`: The existing image reference (format: image-name[:tag])
-* `<target>`: The new image reference
+*   `<source>`: The existing image reference (format: image-name[:tag])
+*   `<target>`: The new image reference
 
 **Options**
 
@@ -692,8 +696,7 @@ No options.
 
 ### `container image delete (rm)`
 
-Deletes one or more images. If no images are provided, `--all` can be used to delete all images. Images currently
-referenced by running containers cannot be deleted without first removing those containers.
+Deletes one or more images. If no images are provided, `--all` can be used to delete all images. Images currently referenced by running containers cannot be deleted without first removing those containers.
 
 **Usage**
 
@@ -703,17 +706,16 @@ container image delete [--all] [--force] [--debug] [<images> ...]
 
 **Arguments**
 
-* `<images>`: Image names or IDs
+*   `<images>`: Image names or IDs
 
 **Options**
 
-* `-a, --all`: Delete all images
-* `-f, --force`: Ignore errors for images that are not found
+*   `-a, --all`: Delete all images
+*   `-f, --force`: Ignore errors for images that are not found
 
 ### `container image prune`
 
-Removes unused images to reclaim disk space. By default, only removes dangling images (images with no tags). Use `-a` to
-remove all images not referenced by any container.
+Removes unused images to reclaim disk space. By default, only removes dangling images (images with no tags). Use `-a` to remove all images not referenced by any container.
 
 **Usage**
 
@@ -723,7 +725,7 @@ container image prune [--all] [--debug]
 
 **Options**
 
-* `-a, --all`: Remove all unused images, not just dangling ones
+*   `-a, --all`: Remove all unused images, not just dangling ones
 
 ### `container image inspect`
 
@@ -737,7 +739,7 @@ container image inspect [--debug] <images> ...
 
 **Arguments**
 
-* `<images>`: Images to inspect
+*   `<images>`: Images to inspect
 
 **Options**
 
@@ -759,18 +761,16 @@ container builder start [--cpus <cpus>] [--memory <memory>] [--dns <ip> ...] [--
 
 **Options**
 
-* `-c, --cpus <cpus>`: Number of CPUs to allocate to the builder container (default: 2)
-* `-m, --memory <memory>`: Amount of builder container memory (1MiByte granularity), with optional K, M, G, T, or P
-  suffix (default: 2048MB)
-* `--dns <ip>`: DNS nameserver IP address
-* `--dns-domain <domain>`: Default DNS domain
-* `--dns-option <option>`: DNS options
-* `--dns-search <domain>`: DNS search domains
+*   `-c, --cpus <cpus>`: Number of CPUs to allocate to the builder container (default: 2)
+*   `-m, --memory <memory>`: Amount of builder container memory (1MiByte granularity), with optional K, M, G, T, or P suffix (default: 2048MB)
+*   `--dns <ip>`: DNS nameserver IP address
+*   `--dns-domain <domain>`: Default DNS domain
+*   `--dns-option <option>`: DNS options
+*   `--dns-search <domain>`: DNS search domains
 
 ### `container builder status`
 
-Shows the current status of the BuildKit builder. Without flags a human-readable table is displayed; formatted output is
-available for scripting.
+Shows the current status of the BuildKit builder. Without flags a human-readable table is displayed; formatted output is available for scripting.
 
 **Usage**
 
@@ -780,8 +780,8 @@ container builder status [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the container ID
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the container ID
 
 ### `container builder stop`
 
@@ -809,12 +809,11 @@ container builder delete [--force] [--debug]
 
 **Options**
 
-* `-f, --force`: Delete the builder even if it is running
+*   `-f, --force`: Delete the builder even if it is running
 
 ## Network Management (macOS 26+)
 
-The network commands are available on macOS 26 and later and allow creation and management of user-defined container
-networks.
+The network commands are available on macOS 26 and later and allow creation and management of user-defined container networks.
 
 ### `container network create`
 
@@ -828,21 +827,20 @@ container network create [--internal] [--label <label> ...] [--option <option> .
 
 **Arguments**
 
-* `<name>`: Network name
+*   `<name>`: Network name
 
 **Options**
 
-* `--internal`: Restrict to host-only network
-* `--label <label>`: Set metadata for a network
-* `--option <option>`: Set a plugin-specific option (key=value); may be repeated
-* `--plugin <plugin>`: Network plugin to use (default: `container-network-vmnet`)
-* `--subnet <subnet>`: Set the IPv4 subnet for a network (CIDR format, e.g., 192.168.100.0/24)
-* `--subnet-v6 <subnet-v6>`: Set the IPv6 prefix for a network (CIDR format, e.g., fd00:1234::/64)
+*   `--internal`: Restrict to host-only network
+*   `--label <label>`: Set metadata for a network
+*   `--option <option>`: Set a plugin-specific option (key=value); may be repeated
+*   `--plugin <plugin>`: Network plugin to use (default: `container-network-vmnet`)
+*   `--subnet <subnet>`: Set the IPv4 subnet for a network (CIDR format, e.g., 192.168.100.0/24)
+*   `--subnet-v6 <subnet-v6>`: Set the IPv6 prefix for a network (CIDR format, e.g., fd00:1234::/64)
 
 ### `container network delete (rm)`
 
-Deletes one or more networks. When deleting multiple networks, pass them as separate arguments. To delete all networks,
-use `--all`.
+Deletes one or more networks. When deleting multiple networks, pass them as separate arguments. To delete all networks, use `--all`.
 
 **Usage**
 
@@ -852,11 +850,11 @@ container network delete [--all] [--debug] [<network-names> ...]
 
 **Arguments**
 
-* `<network-names>`: Network names
+*   `<network-names>`: Network names
 
 **Options**
 
-* `-a, --all`: Delete all networks
+*   `-a, --all`: Delete all networks
 
 ### `container network prune`
 
@@ -884,8 +882,8 @@ container network list [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the network name
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the network name
 
 ### `container network inspect`
 
@@ -899,7 +897,7 @@ container network inspect <networks> ... [--debug]
 
 **Arguments**
 
-* `<networks>`: Networks to inspect
+*   `<networks>`: Networks to inspect
 
 **Options**
 
@@ -907,8 +905,7 @@ No options.
 
 ## Volume Management
 
-Manage persistent volumes for containers. Volumes can be explicitly created with `volume create` or implicitly created
-when referenced in container commands (e.g., `-v myvolume:/path` or `-v /path` for anonymous volumes).
+Manage persistent volumes for containers. Volumes can be explicitly created with `volume create` or implicitly created when referenced in container commands (e.g., `-v myvolume:/path` or `-v /path` for anonymous volumes).
 
 ### `container volume create`
 
@@ -922,30 +919,25 @@ container volume create [--label <label> ...] [--opt <opt> ...] [-s <s>] [--debu
 
 **Arguments**
 
-* `<name>`: Volume name
+*   `<name>`: Volume name
 
 **Options**
 
-* `--label <label>`: Set metadata for a volume
-* `--opt <opt>`: Set driver specific options
-* `-s <s>`: Size of the volume in bytes, with optional K, M, G, T, or P suffix. Takes precedence over `--opt size=` if
-  both are specified.
+*   `--label <label>`: Set metadata for a volume
+*   `--opt <opt>`: Set driver specific options
+*   `-s <s>`: Size of the volume in bytes, with optional K, M, G, T, or P suffix. Takes precedence over `--opt size=` if both are specified.
 
 **Driver Options**
 
 Driver options are passed with `--opt key=value`. The following options are supported for the default `local` driver:
 
-* `size=<value>`: Volume size with optional unit suffix (K, M, G, T, P). Minimum 1 MiB. Equivalent to `-s`; if `-s` is
-  also specified, `-s` takes precedence.
-* `journal=<mode>[:<size>]`: Configure ext4 journaling on the volume. `<mode>` must be one of:
-    * `ordered` — journals metadata only; data is written to disk before its metadata is committed (default kernel
-      behavior, good balance of safety and performance)
-    * `writeback` — journals metadata only; data ordering relative to metadata commits is not guaranteed (fastest, least
-      safe)
-    * `journal` — journals both metadata and data (safest, highest write amplification)
+*   `size=<value>`: Volume size with optional unit suffix (K, M, G, T, P). Minimum 1 MiB. Equivalent to `-s`; if `-s` is also specified, `-s` takes precedence.
+*   `journal=<mode>[:<size>]`: Configure ext4 journaling on the volume. `<mode>` must be one of:
+    *   `ordered` — journals metadata only; data is written to disk before its metadata is committed (default kernel behavior, good balance of safety and performance)
+    *   `writeback` — journals metadata only; data ordering relative to metadata commits is not guaranteed (fastest, least safe)
+    *   `journal` — journals both metadata and data (safest, highest write amplification)
 
-  An optional `:<size>` suffix sets the journal size (same unit suffixes as `size`). If omitted, the kernel selects a
-  default journal size.
+    An optional `:<size>` suffix sets the journal size (same unit suffixes as `size`). If omitted, the kernel selects a default journal size.
 
 **Examples**
 
@@ -962,14 +954,14 @@ container volume create --opt journal=journal --opt size=10g myvolume
 
 **Anonymous Volumes**
 
-Using `-v /path` or `--mount type=volume,dst=/path` without a source auto-creates a named volume for you, tagged with
-the `com.apple.container.resource.anonymous` label. See [Mounts and volumes](./volumes.md#anonymous-volumes) for how to
-find and clean these up.
+Using `-v /path` or `--mount type=volume,dst=/path` without a source auto-creates a
+named volume for you, tagged with the `com.apple.container.resource.anonymous` label.
+See [Mounts and volumes](./volumes.md#anonymous-volumes) for how to find and clean
+these up.
 
 ### `container volume delete (rm)`
 
-Deletes one or more volumes by name. Volumes that are currently in use by containers (running or stopped) cannot be
-deleted.
+Deletes one or more volumes by name. Volumes that are currently in use by containers (running or stopped) cannot be deleted.
 
 **Usage**
 
@@ -979,11 +971,11 @@ container volume delete [--all] [--debug] [<names> ...]
 
 **Arguments**
 
-* `<names>`: Volume names
+*   `<names>`: Volume names
 
 **Options**
 
-* `-a, --all`: Delete all volumes
+*   `-a, --all`: Delete all volumes
 
 **Examples**
 
@@ -1000,8 +992,7 @@ container volume delete --all
 
 ### `container volume prune`
 
-Removes all volumes that have no container references. This includes volumes that are not attached to any running or
-stopped containers. The command reports the actual disk space reclaimed after deletion.
+Removes all volumes that have no container references. This includes volumes that are not attached to any running or stopped containers. The command reports the actual disk space reclaimed after deletion.
 
 **Usage**
 
@@ -1025,8 +1016,8 @@ container volume list [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the volume name
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the volume name
 
 ### `container volume inspect`
 
@@ -1040,7 +1031,7 @@ container volume inspect [--debug] <names> ...
 
 **Arguments**
 
-* `<names>`: Volume names
+*   `<names>`: Volume names
 
 **Options**
 
@@ -1052,8 +1043,7 @@ The registry commands manage authentication and defaults for container registrie
 
 ### `container registry login`
 
-Authenticates with a registry. You can provide credentials interactively or with flags. The login is stored for reuse by
-subsequent commands.
+Authenticates with a registry. You can provide credentials interactively or with flags. The login is stored for reuse by subsequent commands.
 
 **Usage**
 
@@ -1063,14 +1053,13 @@ container registry login [--scheme <scheme>] [--password-stdin] [--username <use
 
 **Arguments**
 
-* `<server>`: Registry server name
+*   `<server>`: Registry server name
 
 **Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
-* `--password-stdin`: Take the password from stdin
-* `-u, --username <username>`: Registry user name
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
+*   `--password-stdin`: Take the password from stdin
+*   `-u, --username <username>`: Registry user name
 
 ### `container registry logout`
 
@@ -1084,7 +1073,7 @@ container registry logout [--debug] <registry>
 
 **Arguments**
 
-* `<registry>`: Registry server name
+*   `<registry>`: Registry server name
 
 **Options**
 
@@ -1102,8 +1091,8 @@ container registry list [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the registry hostname
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the registry hostname
 
 ## Container Machine Management
 
@@ -1111,8 +1100,7 @@ container registry list [--format <format>] [--quiet] [--debug]
 
 ### `container machine create`
 
-Creates a container machine from an image and boots it. Use `--cpus`, `--memory`, and `--home-mount` to configure it, or
-`--no-boot` to create it without booting.
+Creates a container machine from an image and boots it. Use `--cpus`, `--memory`, and `--home-mount` to configure it, or `--no-boot` to create it without booting.
 
 **Usage**
 
@@ -1122,38 +1110,43 @@ container machine create [<options>] <image>
 
 **Arguments**
 
-* `<image>`: Container image reference (e.g., alpine:3.22)
+*   `<image>`: Container image reference (e.g., alpine:3.22)
 
 **Options**
 
-* `-n, --name <name>`: Name for the container machine
-* `--set-default`: Set this container machine as the default
-* `--no-boot`: Create the container machine without booting it
-* `--cpus <cpus>`: Number of virtual CPUs
-* `--memory <memory>`: Memory allocation (e.g., 2G, 8G). Default: half of system memory
-* `--home-mount <home-mount>`: User's home directory mount option (ro, rw, none). Default: rw
-* `--virtualization`: Enable nested virtualization. Requires Apple Silicon M3+ and macOS 15+ and kernel with
-  CONFIG_KVM=y.
-* `--kernel <path>`: Path to a custom kernel binary (e.g. `vmlinux`).
+*   `-n, --name <name>`: Name for the container machine
+*   `--set-default`: Set this container machine as the default
+*   `--no-boot`: Create the container machine without booting it
+*   `--cpus <cpus>`: Number of virtual CPUs
+*   `--memory <memory>`: Memory allocation (e.g., 2G, 8G). Default: half of system memory
+*   `--home-mount <home-mount>`: User's home directory mount option (ro, rw, none). Default: rw
+*   `--virtualization`: Enable nested virtualization. Requires Apple Silicon M3+ and macOS 15+ and kernel with CONFIG_KVM=y.
+*   `--kernel <path>`: Path to a custom kernel binary (e.g. `vmlinux`).
 
 **Management Options**
 
-* `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: host architecture)
-* `--os <os>`: Set OS if image can target multiple operating systems (default: linux)
-* `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch
+*   `-a, --arch <arch>`: Set arch if image can target multiple architectures (default: host architecture)
+*   `--os <os>`: Set OS if image can target multiple operating systems
+*   `--platform <platform>`: Platform for the image if it's multi-platform. This takes precedence over --os and --arch; CONTAINER_DEFAULT_PLATFORM sets the default
+
+**User Options**
+
+*   `-u, --user <user>`: Set the user for the container machine account (format: name|uid[:gid]). Defaults to the host user
+*   `--uid <uid>`: Set the user ID for the container machine account. Defaults to the host user's
+*   `--gid <gid>`: Set the group ID for the container machine account. Defaults to the host user's
+*   `--home <home>`: Set the home directory for the container machine account. Defaults to /home/<user>
 
 **Registry Options**
 
-* `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https, auto) (default:
-  auto)
+*   `--scheme <scheme>`: Scheme to use when connecting to the container registry. One of (http, https) (default: https)
 
 **Progress Options**
 
-* `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
+*   `--progress <type>`: Progress type (format: auto|none|ansi|plain|color) (default: auto)
 
 **Image Fetch Options**
 
-* `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
+*   `--max-concurrent-downloads <max-concurrent-downloads>`: Maximum number of concurrent downloads (default: 3)
 
 **Examples**
 
@@ -1173,8 +1166,7 @@ container machine create --virtualization --kernel ./vmlinux-kvm alpine:3.22
 
 ### `container machine run`
 
-Runs a command in a container machine, booting it first if needed. With no command, it opens an interactive login shell.
-By default the command runs as a user matching the host user.
+Runs a command in a container machine, booting it first if needed. With no command, it opens an interactive login shell. By default the command runs as a user matching the host user.
 
 **Usage**
 
@@ -1184,26 +1176,25 @@ container machine run [<options>] [<executable>] [<arguments> ...]
 
 **Arguments**
 
-* `<executable>`: Command to run (default: login shell)
-* `<arguments>`: Command arguments
+*   `<executable>`: Command to run (default: login shell)
+*   `<arguments>`: Command arguments
 
 **Options**
 
-* `-n, --name <name>`: Container machine ID (uses default if not specified)
-* `-d, --detach`: Run a process in a container machine and detach from it
-* `--root`: Run as root instead of matching host user
+*   `-n, --name <name>`: Container machine ID (uses default if not specified)
+*   `-d, --detach`: Run a process in a container machine and detach from it
+*   `--root`: Run as root instead of matching host user
 
 **Process Options**
 
-* `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
-* `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank
-  lines)
-* `--gid <gid>`: Set the group ID for the process
-* `-i, --interactive`: Keep the standard input open even if not attached
-* `-t, --tty`: Open a TTY with the process
-* `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
-* `--uid <uid>`: Set the user ID for the process
-* `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
+*   `-e, --env <env>`: Set environment variables (format: key=value, or just key to inherit from host)
+*   `--env-file <env-file>`: Read in a file of environment variables (key=value format, ignores # comments and blank lines)
+*   `--gid <gid>`: Set the group ID for the process
+*   `-i, --interactive`: Keep the standard input open even if not attached
+*   `-t, --tty`: Open a TTY with the process
+*   `-u, --user <user>`: Set the user for the process (format: name|uid[:gid])
+*   `--uid <uid>`: Set the user ID for the process
+*   `-w, --workdir, --cwd <dir>`: Set the initial working directory inside the container
 
 **Examples**
 
@@ -1230,8 +1221,8 @@ container machine list [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table; default: table)
-* `-q, --quiet`: Only output the container machine ID
+*   `--format <format>`: Format of the output (values: json, table; default: table)
+*   `-q, --quiet`: Only output the container machine ID
 
 ### `container machine inspect`
 
@@ -1245,7 +1236,7 @@ container machine inspect [--debug] [<id>]
 
 **Arguments**
 
-* `<id>`: Container machine ID (uses default if not specified)
+*   `<id>`: Container machine ID (uses default if not specified)
 
 **Options**
 
@@ -1253,8 +1244,7 @@ No options.
 
 ### `container machine set`
 
-Sets configuration values on a container machine. Changes take effect after the container machine is stopped and
-restarted. Uses the default container machine if no ID is given.
+Sets configuration values on a container machine. Changes take effect after the container machine is stopped and restarted. Uses the default container machine if no ID is given.
 
 **Usage**
 
@@ -1264,21 +1254,19 @@ container machine set [--name <name>] [--debug] <setting> ...
 
 **Arguments**
 
-* `<setting>`: Configuration values (format: key=value)
+*   `<setting>`: Configuration values (format: key=value)
 
 **Settings**
 
-* `cpus=<number>`: Number of virtual CPUs
-* `memory=<size>`: Memory allocation (e.g., 2G, 1G). Default: half of system memory
-* `home-mount=<string>`: User home directory mount option (ro, rw, none). Default: rw
-* `virtualization=<bool>`: Enable nested virtualization (`true`|`false`). Requires Apple Silicon M3+ and macOS 15+ and
-  kernel with CONFIG_KVM=y.
-* `kernel=<path>`: Path to a custom kernel binary. An empty value (`kernel=`) clears the override and falls back to the
-  system default.
+*   `cpus=<number>`: Number of virtual CPUs
+*   `memory=<size>`: Memory allocation (e.g., 2G, 1G). Default: half of system memory
+*   `home-mount=<string>`: User home directory mount option (ro, rw, none). Default: rw
+*   `virtualization=<bool>`: Enable nested virtualization (`true`|`false`). Requires Apple Silicon M3+ and macOS 15+ and kernel with CONFIG_KVM=y.
+*   `kernel=<path>`: Path to a custom kernel binary. An empty value (`kernel=`) clears the override and falls back to the system default.
 
 **Options**
 
-* `-n, --name <name>`: Container machine ID (uses default if not specified)
+*   `-n, --name <name>`: Container machine ID (uses default if not specified)
 
 **Examples**
 
@@ -1298,8 +1286,7 @@ container machine set kernel=
 
 ### `container machine set-default`
 
-Sets the default container machine. Commands that take an optional container machine ID use the default when you don't
-provide one.
+Sets the default container machine. Commands that take an optional container machine ID use the default when you don't provide one.
 
 **Usage**
 
@@ -1309,7 +1296,7 @@ container machine set-default [--debug] <id>
 
 **Arguments**
 
-* `<id>`: Container machine ID
+*   `<id>`: Container machine ID
 
 **Options**
 
@@ -1317,8 +1304,7 @@ No options.
 
 ### `container machine logs`
 
-Fetches logs from a container machine. You can follow output, limit the number of lines, or view the boot log. Uses the
-default container machine if no ID is given.
+Fetches logs from a container machine. You can follow output, limit the number of lines, or view the boot log. Uses the default container machine if no ID is given.
 
 **Usage**
 
@@ -1328,13 +1314,13 @@ container machine logs [--boot] [--follow] [-n <n>] [--debug] [<id>]
 
 **Arguments**
 
-* `<id>`: Container machine ID (uses default if not specified)
+*   `<id>`: Container machine ID (uses default if not specified)
 
 **Options**
 
-* `--boot`: Display the boot log for the container machine instead of stdio
-* `-f, --follow`: Follow log output
-* `-n <n>`: Number of lines to show from the end of the logs. If not provided this will print all of the logs
+*   `--boot`: Display the boot log for the container machine instead of stdio
+*   `-f, --follow`: Follow log output
+*   `-n <n>`: Number of lines to show from the end of the logs. If not provided this will print all of the logs
 
 ### `container machine stop`
 
@@ -1348,7 +1334,7 @@ container machine stop [--debug] [<id>]
 
 **Arguments**
 
-* `<id>`: Container machine ID (uses default if not specified)
+*   `<id>`: Container machine ID (uses default if not specified)
 
 **Options**
 
@@ -1356,8 +1342,7 @@ No options.
 
 ### `container machine delete (rm)`
 
-Deletes a container machine, stopping it first if it is running. If it was the default, set a new one with
-`container machine set-default`.
+Deletes a container machine, stopping it first if it is running. If it was the default, set a new one with `container machine set-default`.
 
 **Usage**
 
@@ -1367,7 +1352,7 @@ container machine delete [--debug] <id>
 
 **Arguments**
 
-* `<id>`: Container machine ID
+*   `<id>`: Container machine ID
 
 **Options**
 
@@ -1379,8 +1364,7 @@ System commands manage the container apiserver, logs, DNS settings and kernel. T
 
 ### `container system start`
 
-Starts the container services and (optionally) installs a default kernel. It will start the `container-apiserver` and
-background services.
+Starts the container services and (optionally) installs a default kernel. It will start the `container-apiserver` and background services.
 
 **Usage**
 
@@ -1390,21 +1374,18 @@ container system start [--app-root <app-root>] [--install-root <install-root>] [
 
 **Options**
 
-* `-a, --app-root <app-root>`: Path to the root directory for application data
-* `--install-root <install-root>`: Path to the root directory for application executables and plugins
-* `--log-root <log-root>`: Path to the root directory for log data, using macOS log facility if not set
-* `--enable-kernel-install/--disable-kernel-install`: Specify whether the default kernel should be installed or not
-  (default: prompt user)
-* `--timeout <timeout>`: Number of seconds to wait for API service to become responsive
+*   `-a, --app-root <app-root>`: Path to the root directory for application data
+*   `--install-root <install-root>`: Path to the root directory for application executables and plugins
+*   `--log-root <log-root>`: Path to the root directory for log data, using macOS log facility if not set
+*   `--enable-kernel-install/--disable-kernel-install`: Specify whether the default kernel should be installed or not (default: prompt user)
+*   `--timeout <timeout>`: Number of seconds to wait for API service to become responsive
 
 > [!NOTE]
-> The `--log-root` option is principally intended for short-term test and diagnostic purposes. The log handler for this
-option neither aggregates log messages, nor does it rotate logs.
+> The `--log-root` option is principally intended for short-term test and diagnostic purposes. The log handler for this option neither aggregates log messages, nor does it rotate logs.
 
 ### `container system stop`
 
-Stops the container services and deregisters them from launchd. You can specify a prefix to target services created with
-a different launchd prefix.
+Stops the container services and deregisters them from launchd. You can specify a prefix to target services created with a different launchd prefix.
 
 **Usage**
 
@@ -1414,12 +1395,11 @@ container system stop [--prefix <prefix>] [--debug]
 
 **Options**
 
-* `-p, --prefix <prefix>`: Launchd prefix for services (default: com.apple.container.)
+*   `-p, --prefix <prefix>`: Launchd prefix for services (default: com.apple.container.)
 
 ### `container system status`
 
-Checks whether the container services are running and prints status information. It sends a health check request to the
-API server, which returns basic system information.
+Checks whether the container services are running and prints status information. It sends a health check request to the API server, which returns basic system information.
 
 **Usage**
 
@@ -1429,13 +1409,12 @@ container system status [--prefix <prefix>] [--format <format>] [--debug]
 
 **Options**
 
-* `-p, --prefix <prefix>`: Launchd prefix for services (default: com.apple.container.)
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-p, --prefix <prefix>`: Launchd prefix for services (default: com.apple.container.)
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
 
 ### `container system version`
 
-Shows version information for the CLI and, if available, the API server. The table format is consistent with other list
-outputs and includes a header. If the API server responds to a health check, a second row for the server is added.
+Shows version information for the CLI and, if available, the API server. The table format is consistent with other list outputs and includes a header. If the API server responds to a health check, a second row for the server is added.
 
 **Usage**
 
@@ -1445,7 +1424,7 @@ container system version [--format <format>] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
 
 **Table Output**
 
@@ -1465,8 +1444,7 @@ container-apiserver  container-apiserver version 1.2.3 (build: release, commit: 
 
 **JSON Output**
 
-Each entry in the array represents a component. If the API server responds to a health check, a second entry is
-included. The API server's `version` field is its full single-line version string.
+Each entry in the array represents a component. If the API server responds to a health check, a second entry is included. The API server's `version` field is its full single-line version string.
 
 ```json
 [
@@ -1523,8 +1501,7 @@ version = "container-apiserver version 1.2.3 (build: release, commit: 1234abc)"
 Displays logs from the container services. You can specify a time interval or follow new logs in real time.
 
 > [!NOTE]
-> If you run `container system start --log-root`, services only write log messages to files under the log root, and
-`container system logs` will show no service log messages.
+> If you run `container system start --log-root`, services only write log messages to files under the log root, and `container system logs` will show no service log messages.
 
 **Usage**
 
@@ -1534,14 +1511,12 @@ container system logs [--follow] [--last <last>] [--debug]
 
 **Options**
 
-* `-f, --follow`: Follow log output
-* `--last <last>`: Fetch logs starting from the specified time period (minus the current time); supported formats: m, h,
-  d (default: 5m)
+*   `-f, --follow`: Follow log output
+*   `--last <last>`: Fetch logs starting from the specified time period (minus the current time); supported formats: m, h, d (default: 5m)
 
 ### `container system df`
 
-Shows disk usage for images, containers, and volumes. Displays total count, active count, size, and reclaimable space
-for each resource type.
+Shows disk usage for images, containers, and volumes. Displays total count, active count, size, and reclaimable space for each resource type.
 
 **Usage**
 
@@ -1551,7 +1526,7 @@ container system df [--format <format>] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
 
 ### `container system dns create`
 
@@ -1565,11 +1540,11 @@ container system dns create [--debug] [--localhost <localhost>] <domain-name>
 
 **Arguments**
 
-* `<domain-name>`: The local domain name
+*   `<domain-name>`: The local domain name
 
 **Options**
 
-* `--localhost <localhost>`: Set the IP address to be redirected to localhost
+*   `--localhost <localhost>`: Set the IP address to be redirected to localhost
 
 ### `container system dns delete (rm)`
 
@@ -1583,7 +1558,7 @@ container system dns delete [--debug] <domain-name>
 
 **Arguments**
 
-* `<domain-name>`: The local domain name
+*   `<domain-name>`: The local domain name
 
 **Options**
 
@@ -1601,8 +1576,8 @@ container system dns list [--format <format>] [--quiet] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
-* `-q, --quiet`: Only output the domain
+*   `--format <format>`: Format of the output (values: json, table, yaml, toml; default: table)
+*   `-q, --quiet`: Only output the domain
 
 ### `container system kernel set`
 
@@ -1616,13 +1591,12 @@ container system kernel set [--arch <arch>] [--binary <binary>] [--force] [--rec
 
 **Options**
 
-* `--arch <arch>`: The architecture of the kernel binary (values: amd64, arm64) (default: arm64)
-* `--binary <binary>`: Path to the kernel file (or archive member, if used with --tar)
-* `--force`: Overwrites an existing kernel with the same name
-* `--recommended`: Download and install the recommended kernel as the default (takes precedence over all other flags)
-* `--tar <tar>`: Filesystem path or remote URL to a tar archive containing a kernel file
-* `--digest <digest>`: Expected digest for the tar archive, for example `sha256:<hex>`. Required when `--tar` is a
-  remote URL.
+*   `--arch <arch>`: The architecture of the kernel binary (values: amd64, arm64) (default: arm64)
+*   `--binary <binary>`: Path to the kernel file (or archive member, if used with --tar)
+*   `--force`: Overwrites an existing kernel with the same name
+*   `--recommended`: Download and install the recommended kernel as the default (takes precedence over all other flags)
+*   `--tar <tar>`: Filesystem path or remote URL to a tar archive containing a kernel file
+*   `--digest <digest>`: Expected digest for the tar archive, for example `sha256:<hex>`. Required when `--tar` is a remote URL.
 
 ### `container system property list (ls)`
 
@@ -1636,7 +1610,7 @@ container system property list [--format <format>] [--debug]
 
 **Options**
 
-* `--format <format>`: Format of the output (values: json, toml; default: toml)
+*   `--format <format>`: Format of the output (values: json, toml; default: toml)
 
 **Examples**
 
@@ -1648,181 +1622,152 @@ container system property list
 container system property list --format json
 ```
 
-## Kubernetes Cluster Management
+## Container Cluster Management
 
-`container k8s` manages local single-node Kubernetes clusters backed by container VMs. Each cluster runs a Kubernetes
-control-plane node inside a container using `kindest/node` and `kubeadm`.
+`container cluster` manages local Kubernetes clusters backed by container VMs. Each cluster runs a Kubernetes control-plane node inside a container using `kindest/node` and `kubeadm`, with optional additional worker nodes.
 
 > [!IMPORTANT]
-> The `k8s` command is an experimental feature and its subcommands and options are subject to change.
+> The `cluster` command is an experimental feature and its subcommands and options are subject to change.
 
-### `container k8s create`
+### `container cluster create`
 
-Creates and starts a local Kubernetes cluster. Pulls the node image if needed, runs `kubeadm init`, installs the kindnet
-CNI, and merges the cluster credentials into `~/.kube/config`.
+Creates and starts a local Kubernetes cluster and optional worker nodes. Pulls the node image if needed, runs `kubeadm init`, installs a CNI (default: bundled kindnet), and merges the cluster credentials into `~/.kube/config`.
 
 **Usage**
 
 ```bash
-container k8s create [--name <name>] [--node-image <image>] [--rm] [<resource options>] [--debug]
+container cluster create [--name <name>] [--node-image <image>] [--cni <path>] [--workers <n | count=<n>,cpus=<n>,memory=<size>>]... [--shared-image-store] [--rm] [<resource options>] [--debug]
 ```
 
 **Options**
 
-* `--name <name>`: Cluster name (default: `k8s-dev`)
-* `--node-image <image>`: Node image reference (default: `docker.io/kindest/node:v1.35.5`)
-* `--rm`: Remove the cluster container after it stops
+*   `--name <name>`: Cluster name (default: `cluster-dev`)
+*   `--node-image <image>`: Node image reference (default: `docker.io/kindest/node:v1.35.5`)
+*   `--cni <path>`: Optional path to a CNI manifest to apply, or `NONE` (case-insensitive) to skip installing a CNI. If not provided, the bundled kindnet CNI is used. With `NONE`, the command returns without waiting for nodes to become `Ready`, since that requires a CNI; apply your own afterward with `kubectl apply`.
+*   `--workers <n>`: Number of worker nodes to create (default: `0`, meaning the control-plane node also acts as a worker)
+*   `--workers count=<n>,cpus=<n>,memory=<size>`: A group of `count` identical workers (default `1`) with the given CPUs and memory. Repeat the option to create groups of differently sized workers. Any value left out gets the single-node default (1/4 of host CPUs and memory, minimum 2 CPUs and 2g). Workers are numbered across groups as `<name>-worker-<n>`.
+*   `--shared-image-store`: Let nodes pull images from the local image store (default: off). See [Container cluster](cluster.md).
+*   `--rm`: Remove the cluster container after it stops
 
 **Resource Options**
 
-* `--cpus <cpus>`: Number of virtual CPUs (default: 1/4 of host CPUs, minimum 2)
-* `--memory <memory>`: Memory allocation (default: 1/4 of host memory, minimum 2g)
+*   `--cpus <cpus>`: Number of virtual CPUs for the control-plane node (default: 1/4 of host CPUs, minimum 2)
+*   `--memory <memory>`: Memory allocation for the control-plane node (default: 1/4 of host memory, minimum 2g)
+
+With workers, `--cpus` and `--memory` apply to the control-plane node only. A worker value that is not given defaults to the same as a single node, however many workers there are. A value given in a `--workers` group applies to that group only.
 
 **Registry Options**
 
-* `--scheme <scheme>`: Scheme for the container registry (values: http, https, auto; default: auto)
+*   `--scheme <scheme>`: Scheme for the container registry (values: http, https; default: https)
 
 **Image Fetch Options**
 
-* `--max-concurrent-downloads <n>`: Maximum number of concurrent downloads (default: 3)
+*   `--max-concurrent-downloads <n>`: Maximum number of concurrent downloads (default: 3)
 
 **Examples**
 
 ```bash
-# create a cluster with the default name (k8s-dev)
-container k8s create
+# create a cluster with the default name (cluster-dev)
+container cluster create
 
 # create a cluster with a custom name and resource allocation
-container k8s create --name my-cluster --cpus 4 --memory 8g
+container cluster create --name my-cluster --cpus 4 --memory 8g
 
 # create a cluster that removes itself when stopped
-container k8s create --name temp-cluster --rm
+container cluster create --name temp-cluster --rm
+
+# create a cluster using a custom CNI manifest instead of the bundled kindnet
+container cluster create --cni ./my-cni.yaml
+
+# create a cluster with no CNI installed
+container cluster create --cni NONE
+
+# create a cluster with a control plane and 3 worker nodes
+container cluster create --name my-cluster --workers 3
+
+# create a cluster with a 2 CPU, 4g control plane and two groups of differently sized workers
+container cluster create --name my-cluster --cpus 2 --memory 4g \
+  --workers count=2,cpus=4,memory=8g --workers count=1,cpus=2,memory=4g
+
+# create a cluster whose nodes can pull images from the local image store
+container cluster create --shared-image-store
 ```
 
-### `container k8s start`
+### `container cluster delete (rm)`
 
-Starts a stopped Kubernetes cluster and refreshes its entry in `~/.kube/config` (the container IP can change between
-starts).
+Stops and deletes a Kubernetes cluster container, including any worker nodes, and removes its entry from `~/.kube/config`.
 
 **Usage**
 
 ```bash
-container k8s start [--name <name>] [--debug]
+container cluster delete [--name <name>] [--debug]
 ```
 
 **Options**
 
-* `--name <name>`: Cluster name (default: `k8s-dev`)
-
-**Examples**
-
-```bash
-# start the default cluster
-container k8s start
-
-# start a named cluster
-container k8s start --name my-cluster
-```
-
-### `container k8s delete (rm)`
-
-Stops and deletes a Kubernetes cluster container and removes its entry from `~/.kube/config`.
-
-**Usage**
-
-```bash
-container k8s delete [--name <name>] [--debug]
-```
-
-**Options**
-
-* `--name <name>`: Cluster name (default: `k8s-dev`)
+*   `--name <name>`: Cluster name (default: `cluster-dev`)
 
 **Examples**
 
 ```bash
 # delete the default cluster
-container k8s delete
+container cluster delete
 
 # delete a named cluster
-container k8s delete --name my-cluster
-container k8s rm --name my-cluster
+container cluster delete --name my-cluster
+container cluster rm --name my-cluster
 ```
 
-### `container k8s list (ls)`
+### `container cluster list (ls)`
 
-Lists all Kubernetes clusters with their status and node image.
+Lists Kubernetes clusters created with this version of the plugin. By default the output has one row per cluster with its name, status, node count, and Kubernetes version. Use `--nodes` to show one row per node instead. Use `-q` to print only cluster names (node names with `--nodes`).
+
+With `--format json` (or `yaml`/`toml`), each cluster is reported with an `id`, its `configuration` (the settings it was created with), and its `status`. The `status` has a `state` (`running`, `degraded` or `stopped`, derived from the state of its node containers) and `nodes` (per-node state).
+
+Clusters created by earlier versions have no stored configuration and do not appear. Cluster records are kept by the `container-core-clusters` helper service, so the container system must be running (`container system start`).
 
 **Usage**
 
 ```bash
-container k8s list [--debug]
-```
-
-**Examples**
-
-```bash
-container k8s list
-container k8s ls
-```
-
-### `container k8s load-image`
-
-Exports an image from the local `container` image store and imports it into the cluster's containerd (in the `k8s.io`
-namespace) so that Kubernetes can schedule pods that reference it.
-
-**Usage**
-
-```bash
-container k8s load-image [--name <name>] [--platform <platform>] <image> [--debug]
-```
-
-**Arguments**
-
-* `<image>`: Image reference to load (e.g. `my-app:latest`)
-
-**Options**
-
-* `--name <name>`: Cluster name (default: `k8s-dev`)
-* `--platform <platform>`: Platform of the image variant to load from a multi-arch image (format: os/arch[/variant],
-  default: `linux/<host-arch>`). Use this when the local store contains a multi-arch manifest list and you want to
-  select a specific variant.
-
-**Examples**
-
-```bash
-# load an image into the default cluster
-container k8s load-image my-app:latest
-
-# load an image into a named cluster
-container k8s load-image --name my-cluster my-app:latest
-
-# load the amd64 variant of a multi-arch image
-container k8s load-image --platform linux/amd64 my-app:latest
-```
-
-### `container k8s write-config`
-
-Fetches the current kubeconfig from a running cluster and merges its context into a kubeconfig file. Use this to refresh
-credentials after a cluster restart or to write to an alternate config file.
-
-**Usage**
-
-```bash
-container k8s write-config [--name <name>] [--kubeconfig <path>] [--debug]
+container cluster list [--nodes] [--format json|table|yaml|toml] [-q] [--debug]
 ```
 
 **Options**
 
-* `--name <name>`: Cluster name (default: `k8s-dev`)
-* `--kubeconfig <path>`: Path to the kubeconfig file to write or append to (default: `~/.kube/config`)
+*   `--nodes`: Show one row per node instead of one row per cluster.
+*   `--format <format>`: Format of the output (`json`, `table`, `yaml`, `toml`; default `table`).
+*   `-q, --quiet`: Only output the cluster name (the node name with `--nodes`).
+
+**Examples**
+
+```bash
+container cluster ls
+container cluster ls --nodes
+container cluster ls --format json
+container cluster ls -q
+```
+
+### `container cluster write-config`
+
+Fetches the current kubeconfig from a running cluster and merges its context into a kubeconfig file. Use this to write to an alternate config file.
+
+**Usage**
+
+```bash
+container cluster write-config [--name <name>] [--kubeconfig <path>] [--debug]
+```
+
+**Options**
+
+*   `--name <name>`: Cluster name (default: `cluster-dev`)
+*   `--kubeconfig <path>`: Path to the kubeconfig file to write or append to (default: `~/.kube/config`)
 
 **Examples**
 
 ```bash
 # refresh credentials for the default cluster into ~/.kube/config
-container k8s write-config
+container cluster write-config
 
 # write the context for a named cluster to an alternate kubeconfig file
-container k8s write-config --name my-cluster --kubeconfig ~/.kube/my-cluster.kubeconfig
+container cluster write-config --name my-cluster --kubeconfig ~/.kube/my-cluster.kubeconfig
 ```

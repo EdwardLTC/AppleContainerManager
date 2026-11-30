@@ -37,6 +37,7 @@ data class RunSpec(
     val init: Boolean = false,
     val rosetta: Boolean = false,
     val readOnly: Boolean = false,
+    val kernelArgs: List<String> = emptyList(),
     val extraArgs: List<String> = emptyList(),
 )
 

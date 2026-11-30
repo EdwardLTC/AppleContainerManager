@@ -1,10 +1,12 @@
 package dev.containermanager.applecontainer.toolwindow.tabs.volumes
 
+import com.intellij.icons.AllIcons
 import com.intellij.openapi.project.Project
 import com.intellij.ui.ScrollPaneFactory
 import com.intellij.ui.table.JBTable
 import com.intellij.util.ui.JBUI
 import dev.containermanager.applecontainer.cli.model.VolumeInfo
+import dev.containermanager.applecontainer.toolwindow.components.TableSupport
 import java.awt.BorderLayout
 import javax.swing.JPanel
 
@@ -24,6 +26,14 @@ class VolumesPanel(project: Project) : JPanel(BorderLayout()) {
         add(ScrollPaneFactory.createScrollPane(table), BorderLayout.CENTER)
         table.selectionModel.addListSelectionListener {
             if (!it.valueIsAdjusting) toolbar.updateButtons()
+        }
+
+        TableSupport.install(table) { menu, _, _ ->
+            if (selectedVolumes().isNotEmpty()) {
+                menu.add(TableSupport.menuItem("Inspect", AllIcons.Actions.PreviewDetails) { toolbar.inspectVolumes() })
+                menu.addSeparator()
+                menu.add(TableSupport.menuItem("Delete", AllIcons.Actions.GC) { toolbar.deleteVolumes() })
+            }
         }
     }
 

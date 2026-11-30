@@ -53,14 +53,14 @@ class VolumesToolbar(private val project: Project, private val selectedVolumes: 
         ) { runtime.refreshNow() }
     }
 
-    private fun deleteVolumes() {
+    internal fun deleteVolumes() {
         val volumes = selectedVolumes()
         if (volumes.isNotEmpty() && confirm("Delete ${volumes.size} volume(s)? Data will be permanently lost.")) {
             taskRunner.run(deleteButton, onFinished = ::updateButtons) { runtime.cli.volumes.delete(volumes.map { it.name }) }
         }
     }
 
-    private fun inspectVolumes() {
+    internal fun inspectVolumes() {
         val volumes = selectedVolumes()
         if (volumes.isNotEmpty()) taskRunner.run(inspectButton, refreshAfter = false, onFinished = ::updateButtons) {
             openJsonPreview(project, "volume-inspect.json", runtime.cli.volumes.inspect(volumes.map { it.name }))

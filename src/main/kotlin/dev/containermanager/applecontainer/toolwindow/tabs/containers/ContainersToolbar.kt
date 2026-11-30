@@ -9,15 +9,19 @@ import com.intellij.openapi.util.text.HtmlChunk
 import dev.containermanager.applecontainer.cli.model.ContainerInfo
 import dev.containermanager.applecontainer.cli.model.ContainerStatus
 import dev.containermanager.applecontainer.services.ContainerRuntimeService
+import dev.containermanager.applecontainer.services.PluginScopeService
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import dev.containermanager.applecontainer.toolwindow.components.ToolbarTaskRunner
 import dev.containermanager.applecontainer.toolwindow.components.openJsonPreview
 import dev.containermanager.applecontainer.util.ConsoleRunner
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import dev.containermanager.applecontainer.util.VirtualProcessHandler
+import kotlinx.coroutines.*
 import java.awt.FlowLayout
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import javax.swing.JButton
 import javax.swing.JPanel
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Native controls for the Containers tab.
@@ -47,6 +51,8 @@ class ContainersToolbar(
         JButton("View Live Stats", AllIcons.Actions.Profile).apply { addActionListener { viewStats() } }
     private val inspectButton =
         JButton("Inspect", AllIcons.Actions.Preview).apply { addActionListener { inspectContainers() } }
+    private val cleanButton =
+        JButton("Clean", AllIcons.Actions.ClearCash).apply { addActionListener { cleanContainers() } }
     private val pruneButton =
         JButton("Prune", AllIcons.Actions.ClearCash).apply { addActionListener { pruneContainers() } }
 
@@ -59,6 +65,7 @@ class ContainersToolbar(
             execButton,
             statsButton,
             inspectButton,
+            cleanButton,
             pruneButton,
             refreshButton,
         ).forEach(::add)
@@ -94,11 +101,12 @@ class ContainersToolbar(
         logsButton.isEnabled = selection.size == 1
         execButton.isEnabled = selection.size == 1
         statsButton.isEnabled = selection.isNotEmpty()
+        if (!taskRunner.isBusy(cleanButton)) cleanButton.isEnabled = allRunning
         pruneButton.isEnabled = runtime.isServicesRunning()
         if (!taskRunner.isBusy(inspectButton)) inspectButton.isEnabled = selection.isNotEmpty()
     }
 
-    private fun toggleContainers() {
+    internal fun toggleContainers() {
         val selected = selectedContainers()
         val allRunning = selected.isNotEmpty() && selected.all { it.status == ContainerStatus.RUNNING }
         if (allRunning && selected.size > 1 && !confirm("Stop ${selected.size} containers?")) return
@@ -118,13 +126,13 @@ class ContainersToolbar(
         ) { runtime.refreshNow() }
     }
 
-    private fun killContainers() {
+    internal fun killContainers() {
         val selected = selectedContainers()
         if (!confirm("Kill ${selected.size} container(s) immediately? This skips graceful shutdown.")) return
         runCli(killButton) { runtime.cli.containers.kill(selected.map { it.id }) }
     }
 
-    private fun deleteContainers() {
+    internal fun deleteContainers() {
         val selected = selectedContainers()
         if (!confirm("Delete ${selected.size} container(s)? Running containers will be force-removed.")) return
         runCli(deleteButton) { runtime.cli.containers.delete(selected.map { it.id }, force = true) }
@@ -135,7 +143,14 @@ class ContainersToolbar(
         runCli(pruneButton) { runtime.cli.containers.prune() }
     }
 
-    private fun viewLogs() {
+    internal fun cleanContainers() {
+        val selected = selectedContainers()
+        if (selected.isEmpty()) return
+        if (!confirm("Clean unused space on ${selected.size} running container(s)?")) return
+        runCli(cleanButton, refreshAfter = false) { runtime.cli.containers.clean(selected.map { it.id }) }
+    }
+
+    internal fun viewLogs() {
         val container = selectedContainers().singleOrNull() ?: return
         ConsoleRunner.runInConsole(
             project,
@@ -144,7 +159,7 @@ class ContainersToolbar(
         )
     }
 
-    private fun execInContainer() {
+    internal fun execInContainer() {
         val container = selectedContainers().singleOrNull() ?: return
         val command = Messages.showInputDialog(
             project,
@@ -161,16 +176,38 @@ class ContainersToolbar(
         )
     }
 
-    private fun viewStats() {
+    internal fun viewStats() {
         val selected = selectedContainers()
-        if (selected.isNotEmpty()) ConsoleRunner.runInConsole(
-            project,
-            runtime.cli.containers.statsStreaming(selected.map { it.id }),
-            "Stats"
-        )
+        if (selected.isEmpty()) return
+        val ids = selected.map { it.id }
+        val handler = VirtualProcessHandler()
+        var job: Job? = null
+        handler.onStopRequested = { job?.cancel() }
+
+        ConsoleRunner.runLiveTextPanel(project, handler, "Stats") { update ->
+            job = PluginScopeService.getInstance(project).launchIo(
+                onError = { error ->
+                    if (error !is CancellationException) {
+                        update("Error", error.message ?: "Stats failed")
+                        handler.finish(1)
+                    }
+                },
+            ) {
+                val timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss")
+                val ansiRegex = Regex("\u001B\\[[0-9;?]*[A-Za-z]")
+                while (!handler.isProcessTerminated) {
+                    val raw = runtime.cli.containers.statsTableSnapshot(ids)
+                    val clean = ansiRegex.replace(raw, "").trim()
+                    val status = "Updated: ${LocalTime.now().format(timeFormatter)}"
+                    val body = clean.ifEmpty { "(no running stats)" }
+                    update(status, body)
+                    delay(1000.milliseconds)
+                }
+            }
+        }
     }
 
-    private fun inspectContainers() {
+    internal fun inspectContainers() {
         val selected = selectedContainers()
         if (selected.isEmpty()) return
         runCli(inspectButton, refreshAfter = false) {

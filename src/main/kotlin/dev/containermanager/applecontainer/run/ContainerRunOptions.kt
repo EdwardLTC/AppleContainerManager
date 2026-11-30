@@ -26,6 +26,7 @@ class ContainerRunOptions {
     var portsMultiline: String = ""
     var volumesMultiline: String = ""
     var networksMultiline: String = ""
+    var kernelArgsMultiline: String = ""
     var extraArgs: String = ""
 
     private fun lines(text: String): List<String> =
@@ -47,6 +48,7 @@ class ContainerRunOptions {
         ports = lines(portsMultiline),
         volumes = lines(volumesMultiline),
         networks = lines(networksMultiline),
+        kernelArgs = lines(kernelArgsMultiline),
         extraArgs = extraArgs.trim().takeIf { it.isNotEmpty() }?.split(Regex("\\s+")) ?: emptyList(),
     )
 
@@ -67,6 +69,7 @@ class ContainerRunOptions {
         other.portsMultiline = portsMultiline
         other.volumesMultiline = volumesMultiline
         other.networksMultiline = networksMultiline
+        other.kernelArgsMultiline = kernelArgsMultiline
         other.extraArgs = extraArgs
         return other
     }

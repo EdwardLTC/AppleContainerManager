@@ -2,17 +2,10 @@ package dev.containermanager.applecontainer.cli.parse
 
 import dev.containermanager.applecontainer.cli.model.ExposedPort
 import dev.containermanager.applecontainer.cli.model.ImageInfo
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.*
 
 object ImageJsonParser {
-
-    private val exposeRegex = Regex("""EXPOSE\s+(?:(?:map)?\[([^]]+)]|(\d+(?:/\w+)?))""")
-
+    
     fun parseList(raw: String): List<ImageInfo> {
         val root = CliJson.safeParseArray(raw) ?: return emptyList()
         return root.mapNotNull { el ->
@@ -36,6 +29,8 @@ object ImageJsonParser {
         }
     }
 
+    private val portRegex = Regex("""\b(\d{1,5})/(tcp|udp)\b""", RegexOption.IGNORE_CASE)
+
     private fun parseExposedPorts(variant: JsonObject): List<ExposedPort> {
         return variant["config"]
             ?.jsonObject
@@ -47,24 +42,11 @@ object ImageJsonParser {
                     ?.contentOrNull
             }
             ?.flatMap { createdBy ->
-                exposeRegex.findAll(createdBy).flatMap { match ->
-                    val raw = match.groupValues[1].ifEmpty { match.groupValues[2] }
-
-                    raw.split(",")
-                        .asSequence()
-                        .mapNotNull { value ->
-                            val parts = value.trim().replace("\\/", "/").split("/")
-
-                            val port = parts
-                                .firstOrNull()
-                                ?.toIntOrNull()
-                                ?: return@mapNotNull null
-
-                            ExposedPort(
-                                port = port,
-                                protocol = parts.getOrElse(1) { "tcp" }.substringBefore(":"),
-                            )
-                        }
+                portRegex.findAll(createdBy).map { match ->
+                    ExposedPort(
+                        port = match.groupValues[1].toInt(),
+                        protocol = match.groupValues[2].lowercase()
+                    )
                 }.toList()
             }
             ?.distinct()

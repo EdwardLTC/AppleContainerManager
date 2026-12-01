@@ -143,19 +143,20 @@ class SystemToolbar(
         if (scriptFile == null) {
             showOutput(
                 "Could not find update-container.sh.\n" +
-                    "Latest release: $latestTag (current: ${currentVersion ?: "unknown"}).\n" +
-                    "Download the latest installer from https://github.com/apple/container/releases/latest",
+                        "Latest release: $latestTag (current: ${currentVersion ?: "unknown"}).\n" +
+                        "Download the latest installer from https://github.com/apple/container/releases/latest",
             )
             return@run
         }
 
         val confirmed = withContext(Dispatchers.EDT) {
-            val stopNotice = if (servicesRunning) "Running container services will be stopped before updating.\n\n" else ""
+            val stopNotice =
+                if (servicesRunning) "Running container services will be stopped before updating.\n\n" else ""
             Messages.showYesNoDialog(
                 project,
                 "A newer Apple Container release is available: $latestTag (current: ${currentVersion ?: "unknown"}).\n\n" +
-                    stopNotice +
-                    "Run ${scriptFile.absolutePath} with administrator privileges?",
+                        stopNotice +
+                        "Run ${scriptFile.absolutePath} with administrator privileges?",
                 "Update Apple Container",
                 Messages.getQuestionIcon(),
             ) == Messages.YES
@@ -230,7 +231,7 @@ class SystemToolbar(
             servicesToggleButton.isEnabled = true
         }
         if (!taskRunner.isBusy(versionButton)) versionButton.isEnabled = true
-        if (!taskRunner.isBusy(logsButton)) logsButton.isEnabled = true
+        if (!taskRunner.isBusy(logsButton)) logsButton.isEnabled = servicesRunning
         if (!taskRunner.isBusy(diskUsageButton)) diskUsageButton.isEnabled = servicesRunning
         if (!taskRunner.isBusy(updateButton)) updateButton.isEnabled = true
         if (!taskRunner.isBusy(refreshButton)) refreshButton.isEnabled = servicesRunning

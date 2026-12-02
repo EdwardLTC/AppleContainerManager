@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.2.1
+
+### Fixed
+
+- Fixed Compose startup failures caused by single-label network aliases by qualifying service and hostname aliases with
+  the project DNS domain.
+
 ## 0.2.0
 
 ### Added

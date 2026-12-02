@@ -7,6 +7,9 @@ import dev.containermanager.applecontainer.cli.model.RunSpec
 import java.io.File
 import java.security.MessageDigest
 
+internal fun qualifyComposeAlias(alias: String, domain: String): String =
+    if (alias.split('.').count { it.isNotBlank() } >= 2) alias else "$alias.$domain"
+
 /**
  * Compose-up implementation for Apple's `container` runtime.
  *
@@ -215,10 +218,12 @@ class ComposeOrchestrator(private val cli: AppleContainerCli) {
 
     private fun serviceNetworks(project: ComposeFile, service: ComposeService): List<String> {
         if (service.networkMode == "none") return listOf("none")
+        val aliasDomain = "${project.projectName}.$DNS_DOMAIN"
         val aliases = buildList {
-            add(service.name)
-            service.hostname?.takeIf { it != service.name }?.let(::add)
-        }
+            add(qualifyComposeAlias(service.name, aliasDomain))
+            service.hostname?.takeIf { it != service.name }
+                ?.let { add(qualifyComposeAlias(it, aliasDomain)) }
+        }.distinct()
         val aliasSuffix = aliases.joinToString("") { ",alias=$it" }
         return networksFor(project, service).map { "${it.runtimeName}$aliasSuffix" }
     }

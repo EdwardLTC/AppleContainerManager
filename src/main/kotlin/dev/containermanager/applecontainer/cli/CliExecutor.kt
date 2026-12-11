@@ -2,6 +2,7 @@ package dev.containermanager.applecontainer.cli
 
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.process.CapturingProcessHandler
+import com.intellij.execution.process.ColoredProcessHandler
 import com.intellij.execution.process.OSProcessHandler
 import com.intellij.execution.process.ProcessEvent
 import com.intellij.execution.process.ProcessListener
@@ -67,7 +68,7 @@ class CliExecutor(private val binaryPathProvider: () -> String?) {
         val binary = requireBinary()
         val commandLine = buildCommandLine(binary, args)
         logger.debug("Streaming: ${commandLine.commandLineString}")
-        return OSProcessHandler(commandLine)
+        return ColoredProcessHandler(commandLine)
     }
 
     /** Await process termination as a suspend function, useful for one-shot streaming commands. */

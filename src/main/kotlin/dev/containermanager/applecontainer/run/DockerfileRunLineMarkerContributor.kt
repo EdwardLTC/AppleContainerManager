@@ -4,10 +4,9 @@ import com.intellij.execution.lineMarker.RunLineMarkerContributor
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.ui.Messages
 import com.intellij.psi.PsiElement
-import dev.containermanager.applecontainer.cli.model.BuildSpec
 import dev.containermanager.applecontainer.services.ContainerRuntimeService
+import dev.containermanager.applecontainer.toolwindow.dialogs.BuildImageDialog
 import dev.containermanager.applecontainer.util.ConsoleRunner
 
 /**
@@ -19,6 +18,7 @@ import dev.containermanager.applecontainer.util.ConsoleRunner
 class DockerfileRunLineMarkerContributor : RunLineMarkerContributor() {
 
     override fun getInfo(element: PsiElement): Info? {
+        if (element.firstChild != null) return null
         if (element.textOffset != 0) return null
         val file = element.containingFile?.virtualFile ?: return null
         if (!isContainerBuildFile(file.name)) return null
@@ -42,15 +42,14 @@ private class BuildFromDockerfileAction(private val dockerfilePath: String) :
         val project = e.project ?: return
         val contextDir = java.io.File(dockerfilePath).parentFile?.path ?: return
 
-        val tag = Messages.showInputDialog(
-            project, "Tag for the built image:", "Build Image", Messages.getQuestionIcon(),
-        ) ?: return
-        if (tag.isBlank()) return
+        val dialog = BuildImageDialog(project, contextDir, dockerfilePath)
+        if (!dialog.showAndGet()) return
 
-        val spec = BuildSpec(contextDir = contextDir, dockerfile = dockerfilePath, tags = listOf(tag.trim()))
+        val spec = dialog.buildSpec()
+        val title = spec.tags.firstOrNull()?.let { "Build: $it" } ?: "Build Image"
         val cli = ContainerRuntimeService.getInstance(project).cli
         val handler = cli.images.buildStreaming(spec)
-        ConsoleRunner.runInConsole(project, handler, "Build: $tag") {
+        ConsoleRunner.runInConsole(project, handler, title) {
             ContainerRuntimeService.getInstance(project).requestRefresh()
         }
     }

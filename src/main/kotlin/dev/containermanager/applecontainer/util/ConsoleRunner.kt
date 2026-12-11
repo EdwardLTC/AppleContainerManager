@@ -38,11 +38,18 @@ object ConsoleRunner {
         onAttached: (() -> Unit)? = null,
     ) {
         ApplicationManager.getApplication().invokeLater {
+            val runExecutor = DefaultRunExecutor.getRunExecutorInstance()
+            val contentManager = RunContentManager.getInstance(project)
             val executor = RunContentExecutor(project, handler)
                 .withTitle(title)
                 .withActivateToolWindow(true)
                 .withStop({ handler.destroyProcess() }) {
                     !handler.isProcessTerminated
+                }
+                .withAfterCompletion {
+                    contentManager.findContentDescriptor(runExecutor, handler)?.let { descriptor ->
+                        contentManager.removeRunContent(runExecutor, descriptor)
+                    }
                 }
 
             if (onTerminate != null) {

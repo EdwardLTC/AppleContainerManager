@@ -7,12 +7,12 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.guessProjectDir
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.vfs.isFile
-import dev.containermanager.applecontainer.cli.model.BuildSpec
 import dev.containermanager.applecontainer.cli.model.ImageInfo
 import dev.containermanager.applecontainer.services.ContainerRuntimeService
 import dev.containermanager.applecontainer.settings.AppleContainerSettingsState
 import dev.containermanager.applecontainer.toolwindow.components.ToolbarTaskRunner
 import dev.containermanager.applecontainer.toolwindow.components.openJsonPreview
+import dev.containermanager.applecontainer.toolwindow.dialogs.BuildImageDialog
 import dev.containermanager.applecontainer.toolwindow.dialogs.PullImageDialog
 import dev.containermanager.applecontainer.toolwindow.dialogs.RunImageDialog
 import dev.containermanager.applecontainer.util.ConsoleRunner
@@ -96,17 +96,16 @@ class ImagesToolbar(private val project: Project, private val selectedImages: ()
             withFileFilter { file -> file.isFile && (file.name == "Dockerfile" || file.name.startsWith("Dockerfile.")) }
         }
         val dockerfile = FileChooser.chooseFile(descriptor, project, project.guessProjectDir()) ?: return
-        val tag =
-            Messages.showInputDialog(project, "Tag for the built image:", "Build Image", Messages.getQuestionIcon())
-                ?.trim().orEmpty()
-        if (tag.isNotEmpty()) {
-            val spec = BuildSpec(dockerfile.parent.path, dockerfile.path, listOf(tag))
-            ConsoleRunner.runInConsole(
-                project,
-                runtime.cli.images.buildStreaming(spec),
-                "Build: $tag"
-            ) { runtime.requestRefresh() }
-        }
+        val dialog = BuildImageDialog(project, dockerfile.parent.path, dockerfile.path)
+        if (!dialog.showAndGet()) return
+
+        val spec = dialog.buildSpec()
+        val title = spec.tags.firstOrNull()?.let { "Build: $it" } ?: "Build Image"
+        ConsoleRunner.runInConsole(
+            project,
+            runtime.cli.images.buildStreaming(spec),
+            title
+        ) { runtime.requestRefresh() }
     }
 
     internal fun runImage() {

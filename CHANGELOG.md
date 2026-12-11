@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.2
+
+### Added
+
+- Added a configurable Dockerfile build dialog with build arguments, target, cache and pull options, platform, resource
+  limits, labels, and extra CLI arguments.
+
+### Changed
+
+- Streamed command output now supports ANSI colors in the Run console, and completed process tabs close automatically.
+
+### Fixed
+
+- Fixed duplicate Dockerfile gutter markers.
+- Dockerfile builds without an image tag now still start and open the Run console.
+
 ## Unreleased
 
 ## 0.2.1

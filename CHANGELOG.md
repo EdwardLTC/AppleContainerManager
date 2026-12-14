@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 0.2.2
 
 ### Added
@@ -15,8 +17,6 @@
 
 - Fixed duplicate Dockerfile gutter markers.
 - Dockerfile builds without an image tag now still start and open the Run console.
-
-## Unreleased
 
 ## 0.2.1
 

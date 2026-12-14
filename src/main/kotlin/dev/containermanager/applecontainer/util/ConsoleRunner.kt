@@ -38,18 +38,11 @@ object ConsoleRunner {
         onAttached: (() -> Unit)? = null,
     ) {
         ApplicationManager.getApplication().invokeLater {
-            val runExecutor = DefaultRunExecutor.getRunExecutorInstance()
-            val contentManager = RunContentManager.getInstance(project)
             val executor = RunContentExecutor(project, handler)
                 .withTitle(title)
                 .withActivateToolWindow(true)
                 .withStop({ handler.destroyProcess() }) {
                     !handler.isProcessTerminated
-                }
-                .withAfterCompletion {
-                    contentManager.findContentDescriptor(runExecutor, handler)?.let { descriptor ->
-                        contentManager.removeRunContent(runExecutor, descriptor)
-                    }
                 }
 
             if (onTerminate != null) {
@@ -101,7 +94,8 @@ object ConsoleRunner {
             Disposer.register(descriptor) {
                 if (!handler.isProcessTerminated) handler.destroyProcess()
             }
-            RunContentManager.getInstance(project).showRunContent(DefaultRunExecutor.getRunExecutorInstance(), descriptor)
+            RunContentManager.getInstance(project)
+                .showRunContent(DefaultRunExecutor.getRunExecutorInstance(), descriptor)
             if (!handler.isStartNotified) handler.startNotify()
 
             onReady { status, body ->

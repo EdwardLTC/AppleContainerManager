@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.3
+
+### Changed
+
+- Run console tabs now remain open after the process completes.
+
 ## 0.2.2
 
 ### Added
